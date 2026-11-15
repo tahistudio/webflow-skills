@@ -18,6 +18,7 @@ Read `tahi-webflow-core` and `client-first-webflow` first (templates are built i
 - [references/submission-checklist.md](references/submission-checklist.md): every requirement as a checkable item, tagged G, R or H, grouped like Webflow's guidelines, plus the Validator's twelve blocking issues and the grading rubric. Read in full before any template QA or build.
 - [references/qa-report.md](references/qa-report.md): the report format: pass/fail per item at section, page and site level, validator status, rubric estimate, fix-list by rejection risk.
 - [references/utility-pages.md](references/utility-pages.md): the Style Guide, Instructions, Licenses, Changelog and error pages: exact root slugs, contents, the single footer credit.
+- [references/marketplace-review-feedback.md](references/marketplace-review-feedback.md): real Marketplace reviewer feedback on Tahi templates with what fixed it. Read before any QA or submission.
 
 ## Non-negotiables
 

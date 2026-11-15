@@ -161,3 +161,5 @@ When reporting a build or a QA pass, state:
 - Any rule in this skill that was knowingly bent, and why.
 
 Never describe something as finished if it has not been seen rendered.
+
+For any build from Figma, "matches the design" is decided by the fidelity checker, not by eye: `webflow-client-site` → `references/fidelity-gate.md` (per-section coverage, measured type and spacing at every Figma breakpoint, a pixel diff as evidence, and hooks that block "done" until it passes).

@@ -84,6 +84,22 @@ Used on Larkstone, 8 Nov 2026. Fades the headings, text and buttons of a section
 - Verify on the published page by sampling `getComputedStyle(el).opacity` while scrolling; a background browser tab plays slowly, so wait before judging. Do this on at least one page of each type and confirm nothing is left at 0.
 - Agree the reveal style with the owner before building many interactions: show or describe one fade-up, swipe or split-text example and get a yes.
 
+### Targeting traps (learned on a client build, Oct 2026)
+
+These caused "every card moves when I hover one" and "hover does nothing". All three pass every API check.
+
+1. **A `wf:class` target applies to every element with that class.** Hover on one card and an action that targets the card class lifts all six. Hover on one nav link and an underline action that targets the underline class animates every link. Scope the action instead:
+   - The hovered element itself: action target `{extensionKey: "wf:trigger-only", value: ""}`.
+   - A child of the hovered element: action target `{extensionKey: "wf:selector", value: ".card:hover .card-desc"}` on the enter timeline. On the leave timeline target the broad selector (`.card-desc`), which is harmless because the other cards are already at rest. The `:hover` selector is evaluated when the timeline plays.
+   - `filterContext` `within` does not scope to the hovered instance. Do not rely on it.
+2. **Several style ids in one `wf:class` value are a combo selector (`.a.b`), not "a or b".** An image trigger written as `value: [imgClass, imgVariantClass]` published as `.card_image.card_image_variant` and matched nothing. For "either class" use `wf:selector` with `".a, .b"`, or give every element the same single class.
+3. **Hover `control: "play"` is inert once the timeline has finished, so the second hover does nothing.** The API only allows `play` when a hover has separate in and out groups. Use the role form instead: one hover trigger with `pluginConfig: {multiTimeline: true}` and two timelines carrying `triggerMetadata: {role: "mouseEnter"}` and `{role: "mouseLeave"}`. That form replays on every hover and lets the out be slower than the in.
+4. If the trigger element has a child that covers it (a text block over a photo), hover fires on the child. Give the cover `pointer-events: none`, or trigger from the cover.
+5. `height: "auto"` is accepted in `wf:transform` and works for reveal-on-hover descriptions: rest the wrapper at `height: 0; overflow: hidden; opacity: 0` in the class, tween to auto.
+6. Mouse-move is a cursor scrub, not click and drag. There is no drag trigger. Click and drag needs a small page-level script (`set_page_freeform_code`, location footer), with touch and keyboard handling, noted in the handoff.
+7. Looping: a timeline accepts `settings: {repeat: -1}`. Put every moving part on explicit `position` seconds in one timeline, make the end state equal the start state, and use To tweens (scalar values) after the first so from-values do not fight.
+8. Verify what actually shipped, not what you wrote. In a browser on the published page: `Webflow.require('ix3').getInstance().interactions.get('i-xxxx')` prints the stored triggers. A combo-selector mistake is visible there at once.
+
 ### Migrating legacy (Classic, IX2) interactions
 
 The API cannot list or delete Classic interactions. Read them from the published page in a browser console:
@@ -99,6 +115,26 @@ That object holds `events` (trigger type, target element or style ids, action li
 3. Translate the initial-state group into explicit start values on the new actions.
 4. Create the native interaction, verify in Preview, then delete the Classic interaction in the Designer (the API cannot).
 5. Library sections imported from block libraries usually arrive with Classic interactions. Strip them all and rebuild only the motion the design needs.
+
+## Build gotchas (learned on a client build, Oct 2026)
+
+- **HTML builder**: at most 5 actions per call and exactly one root element per html string. Wrap multiples. `<button>` becomes a Link element and an empty `<span>` is inline (give it `display: block` to size it). Images arrive without a managed asset; attach with `set_image_asset` (`image_asset_id`) after reading the element id from a tree.
+- **`set_style` takes one class**. A list is read as base class plus combo classes, so stacking utilities fails with "styles not found". Put several classes on an element through the HTML builder, or create one class that carries the properties.
+- **Images**: Webflow images carry `max-width: 100%`. Any crop that makes the image wider than its box needs `max-width: none` on its class.
+- **Cropping out baked-in captions**: stock photos from the old site had URL captions burned in. Crop with a taller box plus `object-position: top` and clip the overflow, and crop before and after images by the same amount so they stay aligned.
+- **Assets**: `create_asset` returns presigned S3 fields; POST the file with curl (201 means done). Compress first (PowerShell `System.Drawing` is enough: resize to 1920 wide for heroes, 960 for cards, JPEG quality 45 to 62). Freshly uploaded assets can show blank in Designer snapshots for a while; re-snapshot before assuming a bug.
+- **Slider (native)**: the API cannot add slides, only fill and style the ones a person created. Arrow icons render as broken glyphs; delete them and add inline SVG. The generated dots (`.w-slider-dot`) can only be styled by selector in a small page-level `<style>`.
+- **Container queries**: `container-type: inline-size` plus `100cqw` widths are accepted by the style tool and are the clean way to size an inner image to its clipped wrapper.
+- **Breakpoint styles**: `update_style` with `breakpoint_id` (`medium` tablet, `small` mobile landscape, `tiny` mobile portrait). Check what the framework already scales (headings, section padding, footer) before overriding.
+- **Page folders**: `create_page_folder` (Designer tool) creates "Untitled"; rename it with `update_page_settings` on the folder id. A folder owns its slug, so an overview page cannot also be `/folder`.
+- **Designer connection**: snapshots and Designer-bound calls time out when the Designer tab is backgrounded. Headless data tools keep working. Ask the user to foreground the tab.
+- **Never trust "no mobile frames"**: check the Figma page for 390 and 991 frames (named like `Home / 390 · Menu open`) before deciding responsive behaviour.
+- **Component work through the HTML builder**: `scope_component_id` goes inside each action (not at the top level) and `parent_element_id` is an object `{component, element}`; otherwise the parent "is not found".
+- **Accordion without a native Dropdown**: closed state at the `medium` breakpoint (`max-height: 0`, overflow hidden, native transition), an `is-open` combo for the open state, a chevron SVG with its own `is-open` combo for the rotation, and a ten-line footer script that only toggles those classes. Everything stays editable in the Style panel. Remove padding on the closed state or it still shows.
+- **Defaults that fail an audit**: Webflow images are `loading=lazy` including the hero. Fix the LCP image with `set_attributes` (`loading=eager`, `fetchpriority=high`). A CSS background image has no responsive variants, so compress it hard (1600px, quality 50, under 150 KB) and swap the URL on the class. The open Navbar button gets Webflow's default grey `w--open` background; override it in site head CSS.
+- **SEO fields via the API**: `update_page_settings` takes `seo {title, description}` and `openGraph {titleCopied, descriptionCopied, imageAssetId}` (camelCase); `bulk_update_pages_schema_markup` takes `jsonLdSchema` as an object. Page language, auto sitemap and Google font weights are Site settings in the Designer and are not reachable through the MCP: hand them to the user.
+- **Publishing**: `publish_site` needs `publishToWebflowSubdomain: true` (staging) and is limited to one publish a minute. Edit everything first, then publish once.
+- **Browser-pane testing**: the pane is throttled, so CSS transitions and the Navbar open animation stall for a few seconds. Wait 2 to 3 seconds before measuring or inject `transition: none !important`.
 
 ## Pages and SEO
 
@@ -135,3 +171,14 @@ That object holds `events` (trigger type, target element or style ids, action li
 - Full-page composites catch overlay and layering problems that isolated section snapshots hide.
 - Published `.webflow.io` pages cannot be fetched by the agent's fetch tools; use a browser tool or ask the user to check.
 - Publish to the `.webflow.io` staging domain freely when a rendered check needs it. Never publish to a custom domain without explicit confirmation (`tahi-core:launch`).
+
+## Gotchas learned on a client build (Nov 2026)
+- **Dynamic CMS links.** A Link block inside a Collection List cannot get a working "Collection page" link through the API: the stored `collectionPage` mode publishes as a literal relative href (e.g. `news`). Fix: add a CMS field of type **Link** (e.g. "Page Link") holding `/news/<slug>` on every item, and bind the link setting to it with `data_element_settings_tool set_settings {key:"link", binding:{source_type:"cms", collection_id, field_id}}`. For a component instance (Button) use `data_component_props_tool set_component_instance_prop_values` with `type:"bindable"`. `href` is a reserved attribute name; a PlainText field cannot bind to a link. Keep Page Link in sync with the slug.
+- **Collection List filters and sort must be written BEFORE children are bound**; writing them to a list that already has bound children fails with a "[Conflict] component map" error. Delete and recreate the list if needed.
+- **set_attributes / set_settings on an element with an empty attribute list fail** with "[Conflict] component map": build the HTML with an initial attribute, add the real ones, then remove the placeholder.
+- **Radio group name.** The published `name` comes from the form input name, not the Designer groupName. `name` is a reserved attribute. Build radios with `data_whtml_builder` using `<input type="radio" name="category">`, then re-add custom attributes (the builder drops them).
+- **Boolean attributes.** An empty `open=""` is dropped on publish. Use `open="open"` (native details/summary accordions).
+- **Components with a live CMS Collection List cannot be converted to a component**; copy and paste the section instead.
+- **Aligned before/after reveal.** Keep both photos full size. Slide a clipping panel with the handle and counter-position the after photo with a CSS variable (`left: calc(var(--p) * -100cqw)` on the image, slider is `container-type: inline-size`), set `--p` from the drag script.
+- **Figma budget.** About 200 calls a day and 10 a minute per seat, shared by every agent; a 11-section Home plus 4 pages used most of a day. Plan spec extraction (3 calls per section) before building.
+- **Reviewing Haiku specs against screenshots** catches real errors (heading weights, Theme Light/Dark colour modes, baked-in photo captions, hidden layers): always run it before building.

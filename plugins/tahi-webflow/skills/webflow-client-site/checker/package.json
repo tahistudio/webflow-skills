@@ -1,0 +1,15 @@
+{
+  "name": "tahi-fidelity-checker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Figma-to-build fidelity gate: per-section coverage, measured type and spacing at every Figma breakpoint, and a per-section visual diff.",
+  "type": "module",
+  "bin": { "fidelity": "fidelity.mjs" },
+  "scripts": { "test": "node test/run-fixture.mjs" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "pixelmatch": "8.0.0",
+    "playwright": "1.65.0",
+    "pngjs": "7.0.0"
+  }
+}

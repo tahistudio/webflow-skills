@@ -1,6 +1,29 @@
 ---
 name: webflow-client-site
 description: "Take a Figma design and a blank or starter Webflow project and deliver a complete client website: scan the design, set up the whole system first (variables, utilities, style guide, components), break every page into sections and components, build one section at a time with props, slots and variants, add native GSAP interactions, JSON-LD schema on every page, and QA each section, page and breakpoint. Use whenever the user gives a Figma link plus a Webflow site, says 'build this site', 'build this page', 'break down this design', 'client site', 'convert this Figma', or asks how to plan a Webflow build. Works with Lumos or Client-First; load the matching framework skill alongside tahi-webflow-core."
+hooks:
+  PreToolUse:
+    - matcher: "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell|mcp__.*Desktop_Commander.*|mcp__.*filesystem.*"
+      hooks:
+        - type: command
+          command: node "$HOME/.claude/skills/webflow-client-site/checker/gate-hook.mjs"
+  PostToolUse:
+    - matcher: "mcp__.*"
+      hooks:
+        - type: command
+          command: node "$HOME/.claude/skills/webflow-client-site/checker/gate-hook.mjs"
+  Stop:
+    - hooks:
+        - type: command
+          command: node "$HOME/.claude/skills/webflow-client-site/checker/gate-hook.mjs"
+  SubagentStop:
+    - hooks:
+        - type: command
+          command: node "$HOME/.claude/skills/webflow-client-site/checker/gate-hook.mjs"
+  TaskCompleted:
+    - hooks:
+        - type: command
+          command: node "$HOME/.claude/skills/webflow-client-site/checker/gate-hook.mjs"
 ---
 
 # Client site — Figma to finished Webflow build
@@ -11,6 +34,7 @@ References:
 
 - [references/figma-breakdown.md](references/figma-breakdown.md) — the scan and the section and component decision procedure. Read before touching a design.
 - [references/schema.md](references/schema.md) — the JSON-LD set per page type and how to validate it. Read before writing schema.
+- [references/fidelity-gate.md](references/fidelity-gate.md): the machine check against Figma that decides when a section is done. Read before building the first section.
 
 ## Principles
 
@@ -52,7 +76,7 @@ For each section, in page order, top to bottom:
 3. Content: real copy from the design or client, images by asset with alt text, real links. Placeholder text is a bug.
 4. Props and variants: expose per-instance values; group and tooltip; expose colour and spacing through sub-component variants only.
 5. Responsive: desktop first, then every enabled breakpoint. Where the design has no tablet or mobile frame, decide from judgement and visual feedback and note the decision.
-6. Check live: render the section at desktop, then each breakpoint. Fix before moving on.
+6. Check live with the fidelity gate ([references/fidelity-gate.md](references/fidelity-gate.md)): publish to staging (`.webflow.io` only), run `node ~/.claude/skills/webflow-client-site/checker/fidelity.mjs run`, fix every FAIL, re-run. A section is done only when the checker says PASS at every Figma breakpoint. The skill's hooks block "done" while a section fails, and only Liam can waive one. Never overrule a FAIL by eye.
 
 After the last section of a page: heading outline check, Lighthouse, console, then the page-level QA list from the core checklist.
 
