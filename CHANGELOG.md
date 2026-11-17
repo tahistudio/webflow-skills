@@ -2,6 +2,9 @@
 
 Newest first. One line per change that alters how we work. Plugin versions follow commits (no `version` field), so this file is the human record.
 
+## 2026-11-18 (9 Nov guidelines)
+- `webflow-template`: updated to the 9 Nov 2026 Submission Guidelines: Validator now blocks on fourteen issues (new: `rendering-uncaught-errors`, `rendering-horizontal-overflow` at 375, 768, 1440 px), extra Validator ids listed, "Clean up unused styles" is Required, noindex on Licenses and Changelog only; new snapshot `_research/sources/webflow-guidelines-and-rubric-2026-11-09.txt`.
+
 ## 2026-11-10 (Larkstone first review)
 - `webflow-template`: new Running checklist section (rows per page, section, component, breakpoint, with evidence); pre-submit pass gains items 8 to 12 from Webflow's first review (placeholder social links, logo links to Home, unused-style cleanup, bound CMS page titles, image width and height on every page).
 

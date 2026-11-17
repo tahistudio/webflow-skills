@@ -11,11 +11,11 @@ A template is a client site that a stranger will buy, install and edit without y
 - Submission Guidelines: https://webflow.com/templates/submission-guidelines
 - Grading Rubric (design and functionality criteria): https://webflow.com/templates/grading-rubric
 
-The rules below reflect the Submission Guidelines as updated 6 Nov 2026 and the Grading Rubric (design and functionality criteria, unchanged since the 27 Oct 2026 check). The last saved snapshot is `_research/sources/webflow-guidelines-and-rubric-2026-10-27.txt` (27 Oct 2026). The 6 Nov changes were read from the live page and no snapshot file was saved for them. The live page renders client-side: read it in a browser, because curl returns an empty shell. Every rule below is tagged **[G]** (Submission Guidelines), **[R]** (Grading Rubric) or **[H]** (house rule: our own QA on top of Webflow's). When a live page changes, update this skill and save a new snapshot together. When a user asks for "the latest guidelines", re-read the live page and diff it against the checklist before relying on this copy.
+The rules below reflect the Submission Guidelines as updated 9 Nov 2026 (version id 0b2a9eadcdce5f54, read 17 Nov 2026) and the Grading Rubric (design and functionality criteria, unchanged since the 27 Oct 2026 check). Snapshots: `_research/sources/webflow-guidelines-and-rubric-2026-11-09.txt` (guidelines, 9 Nov) and `webflow-guidelines-and-rubric-2026-10-27.txt` (guidelines and rubric, 27 Oct). The guidelines page renders client-side, so curl of the page returns an empty shell; read it in a browser, or fetch the JSON API it uses: `https://templates.webflow.com/templates-api/api/templates/guidelines`. Every rule below is tagged **[G]** (Submission Guidelines), **[R]** (Grading Rubric) or **[H]** (house rule: our own QA on top of Webflow's). When a live page changes, update this skill and save a new snapshot together. When a user asks for "the latest guidelines", re-read the live page and diff it against the checklist before relying on this copy.
 
 Read `tahi-webflow-core` and `client-first-webflow` first (templates are built in Client-First). This skill adds what the Marketplace requires and how we QA against it. References:
 
-- [references/submission-checklist.md](references/submission-checklist.md): every requirement as a checkable item, tagged G, R or H, grouped like Webflow's guidelines, plus the Validator's twelve blocking issues and the grading rubric. Read in full before any template QA or build.
+- [references/submission-checklist.md](references/submission-checklist.md): every requirement as a checkable item, tagged G, R or H, grouped like Webflow's guidelines, plus the Validator's fourteen blocking issues and the grading rubric. Read in full before any template QA or build.
 - [references/qa-report.md](references/qa-report.md): the report format: pass/fail per item at section, page and site level, validator status, rubric estimate, fix-list by rejection risk.
 - [references/utility-pages.md](references/utility-pages.md): the Style Guide, Instructions, Licenses, Changelog and error pages: exact root slugs, contents, the single footer credit.
 - [references/marketplace-review-feedback.md](references/marketplace-review-feedback.md): real Marketplace reviewer feedback on Tahi templates with what fixed it. Read before any QA or submission.
@@ -27,7 +27,7 @@ These alone get a template rejected. Check them first and last.
 1. **Custom code only in the exceptions [G].** Site settings, page settings and embeds carry no custom code except:
    - the **Webflow Way Validator** snippet in Site Settings → Custom Code → Head code, required for submission (rule 15);
    - font-smoothing CSS in Project Settings;
-   - `<meta name="robots" content="noindex">` on the Licenses and Changelog pages, required there since 6 Nov 2026; allowed on the other utility pages but not asked for;
+   - `<meta name="robots" content="noindex">` on the Licenses and Changelog pages, required there since 6 Nov 2026, and on no other page (it is not in the exceptions list);
    - inline SVG embeds, which then require an Instructions page;
    - GSAP custom code, which then requires an Instructions page with a "How to Edit GSAP Animations" section. We do not use it; native interactions only.
 
@@ -45,7 +45,7 @@ These alone get a template rejected. Check them first and last.
 12. **The template is about the buyer's business, not yours [G].** No "Buy", "Get template" or pricing buttons or links; no "More templates" or "All templates" links; no links to your other templates; no floating badges, bars, banners or pop-ups; no offers for customisation, support, Figma files or other paid services, in the pages or on the Instructions page. No ® or ™ in copy. The one exception is a single "Designed by" credit in the footer (see Agency credit).
 13. **Site settings [G].** Responsive images on; CSS minified; form notifications empty; integrations default with no API tokens; Google or OFL fonts only; no Maps key.
 14. **Ecommerce templates [G].** Never add a business address or any store setting; Setup Guide steps stay unchecked; cart, product, category, checkout, PayPal checkout and order confirmation pages styled; no preloaders on those pages.
-15. **Submission gate [G].** A paid Workspace plan (the Starter plan's page limit is too small). Install the Webflow Way Validator through the Private Link in the guidelines' Start Here tab, paste its snippet into Site Settings → Custom Code → Head code, and publish. Run it on all published pages, not just the current one, until you get 100%, and re-run it before every submit. Submit from the .webflow.io staging URL; no Site plan is needed. The form checks your latest run and will not accept a template without a full 100% pass. Remove nothing else from the head to make room for the snippet [H]. Since 6 Nov 2026 the Validator blocks on twelve issues reviewers kept sending back:
+15. **Submission gate [G].** A paid Workspace plan (the Starter plan's page limit is too small). Install the Webflow Way Validator through the Private Link in the guidelines' Start Here tab, paste its snippet into Site Settings → Custom Code → Head code, and publish. Run it on all published pages, not just the current one, until you get 100%, and re-run it before every submit. Submit from the .webflow.io staging URL; no Site plan is needed. The form checks your latest run and will not accept a template without a full 100% pass. Remove nothing else from the head to make room for the snippet [H]. Since 9 Nov 2026 the Validator blocks on fourteen issues reviewers kept sending back:
     - default form success or error messages;
     - default form and field names;
     - images without width and height;
@@ -57,9 +57,11 @@ These alone get a template rejected. Check them first and last.
     - links that promote the author or their other templates;
     - a Licenses page without the required opening text;
     - GSAP custom code without an Instructions page;
-    - a footer without a "Powered by Webflow" link to webflow.com.
+    - a footer without a "Powered by Webflow" link to webflow.com;
+    - pages that throw uncaught JavaScript errors (`rendering-uncaught-errors`);
+    - pages that scroll sideways at 375, 768 or 1440 px (`rendering-horizontal-overflow`).
 
-    Checklist section 13 maps each one to its checklist item.
+    The Validator checks more ids than that headline list: heading-hierarchy-errors, missing-alt-text, form-labels-missing, variables-title-case, modes.none, html-tags-without-variables, assets-above-compression-target, seo.duplicate-title and seo.duplicate-description, legacy-ix2-interactions-detected, components.none and the missing nav, footer and CTA component checks, custom-code ids (including custom-code-third-party-unicorn-studio), lorem-ipsum-detected, images-missing-dimensions, utility-page-indexable. Also "Clean up" unused styles (Style selectors, Clean up) before every submit [G, Required]. Checklist section 13 maps each issue to its checklist item.
 
 ## Quality rubric [R]
 
@@ -107,7 +109,7 @@ Create `docs/template-checklist.md` in the project (a scratch file if there is n
 6. **Forms** with custom success and error messages and meaningful form and field names.
 7. **Motion** natively, sparingly, verified in Preview. Agree the reveal style with the owner before building interactions, keep every duration at 800 ms or less (checklist 3.10), and use the staggered section-reveal recipe in `tahi-webflow-core/references/mcp-playbook.md`.
 8. **Utility pages** per the reference, at the root. Licenses complete. Changelog lists each version and what changed, starting at V1.0, dated the day you submit. Keep one facts file (page names and count, CMS collections, interactions, fonts, image formats, version, date) and write the listing, Changelog and Instructions from it so they cannot disagree. The footer or a utility navigation links Style Guide, Licenses and Changelog; the footer carries "Powered by Webflow" and the single "Designed by" credit.
-9. **QA** per the checklist and report format. Fix everything in tiers 1 and 2, including every image over 150 KB and every Validator blocking issue. Re-run the whole template, not just the items you changed.
+9. **QA** per the checklist and report format. Fix everything in tiers 1 and 2, including every image over 150 KB and every Validator blocking issue and a Style selectors Clean up. Re-run the whole template, not just the items you changed.
 10. **Validate.** Install the Webflow Way Validator, publish, and run it on all published pages until it reports 100%. Re-run QA after any fix.
 11. **Listing**: name of one or two words, up to two categories, page count type declared, thumbnails without badges, text or CTAs, short and long descriptions with no links and no support email. Make the listing assets (profile image, 750×995 thumbnail, 1440×900 gallery) before opening the form; specs and flow are in [references/submission-form.md](references/submission-form.md).
 12. **Submit.** Never tell the owner a template is ready, and never let them tick the final confirmations, until the QA report verdict is WOULD PASS and the pre-submit pass in the submission-form reference is done. The form's "Ready to submit" only means the form's own checks passed.
@@ -116,7 +118,7 @@ Create `docs/template-checklist.md` in the project (a scratch file if there is n
 
 1. Read the full checklist. Audit the site through the MCP: pages, slugs and SEO, custom code (including any `Global / Styles` embeds), components and groups, styles, variables and their name casing, interactions, forms and their messages and names, CMS, assets, file sizes and image dimensions, fonts, outbound and self-promoting links, schema (must be empty).
 2. Check visually what the API cannot: every page at every breakpoint, hover and focus states, forms, navigation, interactions playing, video controls, markers off. Use the browser for legacy interactions (`Webflow.require('ix2').store.getState().ixData` must be empty on the published page).
-3. Confirm the Webflow Way Validator snippet is in head code and its latest run is 100% on every published page. The API cannot see the run; mark it MANUAL until a person confirms. Check the twelve blocking issues (checklist section 13) before anything else.
+3. Confirm the Webflow Way Validator snippet is in head code and its latest run is 100% on every published page. The API cannot see the run; mark it MANUAL until a person confirms. Check the fourteen blocking issues (checklist section 13) before anything else.
 4. List site-settings items the user must confirm in the Designer.
 5. Write the report per the format: PASS, FAIL, NEEDS VISUAL or MANUAL per item at section, page and site level; a rubric estimate per row; a fix-list ordered by rejection likelihood.
 6. Fix through the MCP what can be fixed, one tier at a time, re-checking each. Hand the user the exact manual steps for the rest.

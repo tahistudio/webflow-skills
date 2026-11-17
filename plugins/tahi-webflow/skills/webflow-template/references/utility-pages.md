@@ -6,16 +6,16 @@ Webflow fixes these slugs, and since the 6 Nov 2026 update every utility page si
 
 | Page | Location | Slug | Published? | noindex | Source |
 |---|---|---|---|---|---|
-| Style Guide | site root | `/style-guide` | published | optional | G |
+| Style Guide | site root | `/style-guide` | published | not allowed | G |
 | Licenses | site root | `/licenses` | published | required | G |
 | Changelog | site root | `/changelog` | published | required | G |
-| Instructions | site root | `/instructions` | published | optional | G (required only when a trigger applies; see below). H: we always build it |
+| Instructions | site root | `/instructions` | published | not allowed | G (required only when a trigger applies; see below). H: we always build it |
 | 404 | system | `/404` | not applicable | not applicable | G (branded, site navbar, footer, CTAs) |
 | Password | system | `/401` | optional | not applicable | G (optional; style it if present) |
 | Components dump page (optional) | site root | `/components` | draft | not applicable | H |
 | Base Structure (duplicate-this skeleton) | site root | any | draft | not applicable | H |
 
-The footer or a utility navigation on every page links Style Guide, Licenses and Changelog [G]. The Validator blocks a template whose Licenses page is not linked from the footer or navigation [G]. `<meta name="robots" content="noindex">` in the page head code is required on Licenses and Changelog [G]; adding it to the other utility pages is allowed but not asked for.
+The footer or a utility navigation on every page links Style Guide, Licenses and Changelog [G]. The Validator blocks a template whose Licenses page is not linked from the footer or navigation [G]. `<meta name="robots" content="noindex">` in the page head code is required on Licenses and Changelog [G] and on no other page: it is not in the custom-code exceptions.
 
 ## Style Guide
 
