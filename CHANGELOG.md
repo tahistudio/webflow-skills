@@ -2,6 +2,9 @@
 
 Newest first. One line per change that alters how we work. Plugin versions follow commits (no `version` field), so this file is the human record.
 
+## 2026-11-25 (Halide review 2)
+- `webflow-template`: new mandatory "check it like the reviewer" gate (rule 16, `references/reviewer-gate.md`): five Designer checks, each with a screenshot, plus the reviewer reply template. Checklist 2.11, 2.13, 3.6, 5.2 and 13.1 are now GATE items: never done from published HTML or the API.
+
 ## 2026-11-18 (9 Nov guidelines)
 - `webflow-template`: updated to the 9 Nov 2026 Submission Guidelines: Validator now blocks on fourteen issues (new: `rendering-uncaught-errors`, `rendering-horizontal-overflow` at 375, 768, 1440 px), extra Validator ids listed, "Clean up unused styles" is Required, noindex on Licenses and Changelog only; new snapshot `_research/sources/webflow-guidelines-and-rubric-2026-11-09.txt`.
 

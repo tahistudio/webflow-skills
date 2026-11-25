@@ -35,9 +35,9 @@ Pre-submit checks added after the Halide simulated re-review (18 Nov 2026):
 - Section swaps leave numbering gaps ("01 / ..." labels). Re-read the label sequence on every changed page.
 
 ## Halide, review 2 (24 Nov 2026): Satisfactory again, last courtesy review
-All three items had been "fixed" after review 1. Each failed because we checked the published site and API, while the reviewer checks Designer panels. Full write-up: halide-template docs/root-cause-2026-11-25.md.
+All three items had been "fixed" after review 1. Each failed because we checked the published site and API, while the reviewer checks Designer panels. Full write-up: halide-template docs/root-cause-2026-11-25.md. Now a mandatory gate: [reviewer-gate.md](reviewer-gate.md).
 
-| # | Reviewer point | Where they look | Fix (status 25 Nov: pending Designer access) |
+| # | Reviewer point | Where they look | Fix (done on staging 25 Nov, resubmit pending) |
 |---|---|---|---|
 | 1 | Missing alt text, "revisit all pages, persisting issue" | Designer > Audits > Sitewide > Add alt text > "Review missing alt text for all assets" (review 1: 41 OG images; review 2: 21 CMS image, favicon, webclip assets) | Give every asset in the library a real alt, including CMS-field files, OG, favicon and webclip. Check: Audits list shows 0 assets |
 | 2 | Clean up unused interactions | Designer Interactions panel | Unused interactions never publish, so published JS can't show them. Delete every panel entry without a live trigger on a page (GSAP, Classic, page triggers, saved animations). Check: panel count = published IX3 register count |

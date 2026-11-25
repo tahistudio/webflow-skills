@@ -11,6 +11,7 @@ Source: Webflow Submission Guidelines as updated 9 Nov 2026 (version id 0b2a9ead
 - **API**: structural, via the Webflow MCP or Data API.
 - **VISUAL**: browser or Preview.
 - **MANUAL**: Designer or site settings; a person must confirm.
+- **GATE**: the Designer panel the reviewer uses, with a screenshot ([reviewer-gate.md](reviewer-gate.md)). API or published HTML is extra evidence, never the pass.
 
 Report every item. Never leave one blank.
 
@@ -47,9 +48,9 @@ Report every item. Never leave one blank.
 | 2.8 | Primary font on the Body element; secondary fonts on individual tags and classes | API | G |
 | 2.9 | Variables for colours (primary, secondary, background), typography (families, sizes, weights), spacing, radius and shadows; Title Case with spaces (Client-First V3 ships lowercase-dash names; rename them); purposeful groups; ramps ordered light-to-dark or small-to-large; no one-off values turned into variables | API | G |
 | 2.10 | Variable modes for tablet, mobile landscape and mobile portrait | API | G |
-| 2.11 | Tag styles bound to variables: All Headings H1 to H6, All Paragraphs, All Unordered Lists, All Ordered Lists, All Blockquotes, All Figures, All Figure Captions, All Links | API | G |
+| 2.11 | Tag styles bound to variables: Body, All Headings H1 to H6, All Paragraphs, All Unordered Lists, All Ordered Lists, All List Items, All Blockquotes, All Figures, All Figure Captions, All Links. Body, headings, paragraphs, links and lists: font, size, line height, weight and colour all present and all Variables; a missing value, `inherit` or a raw value fails | GATE 3 + API | G + H |
 | 2.12 | Stacked combo classes at most 3 to 4 per element | API | G |
-| 2.13 | Unused styles and classes removed: **Required** before submit, open Style selectors and select Clean up (re-run after the last edit); no auto-named classes (Div Block N, Heading 2, Section 3) | API + MANUAL | G + H |
+| 2.13 | Unused styles and classes removed: **Required** before submit, open Style selectors and select Clean up (re-run after the last edit); no auto-named classes (Div Block N, Heading 2, Section 3) | GATE 4 + API | G + H |
 | 2.14 | Hover, pressed and focus states styled on links, buttons and inputs | API + VISUAL | G |
 | 2.15 | One class naming format across the template: Default (`Hero Container Element`), snake_case, PascalCase, camelCase, kebab-case or BEM. Premade systems such as Client First, Mast or Knockout are exempt. Combo names match the base format. Combo classes at most 3 levels: `section testimonials dark` passes, `section testimonials dark customers horizontal` fails | API | G |
 | 2.16 | No redundant styles (example: `text-align: left` on a paragraph inside a left-aligned container) | API + VISUAL | G |
@@ -64,7 +65,7 @@ Report every item. Never leave one blank.
 | 3.3 | Interaction names sentence case and descriptive ("Slide nav down on scroll", not "Show nav") | API | G |
 | 3.4 | Hover and press use simple transitions on transform and opacity; complex multi-element interactions only for advanced use | API | G |
 | 3.5 | Background videos have pause or skip controls; no autoplay without controls | VISUAL | G |
-| 3.6 | No unused interactions | API | G |
+| 3.6 | No unused interactions, Classic or GSAP (unused ones never publish, so published JS proves nothing) | GATE 2 | G |
 | 3.7 | Every breakpoint spot-checked: no overflow, layouts adapt, default font sizes hold | VISUAL | G |
 | 3.8 | Images have explicit width and height or aspect-ratio boxes; nothing injected late | API + VISUAL | G |
 | 3.9 | Animate only GPU-friendly properties (transform, opacity); never top, left, width, height, filters, shadows or blend modes; minimise the animated area | API | G |
@@ -94,7 +95,7 @@ Report every item. Never leave one blank.
 | # | Requirement | Check | Src |
 |---|---|---|---|
 | 5.1 | Core Web Vitals pass on desktop and mobile for main pages | VISUAL | G |
-| 5.2 | Logical heading order; Audit Panel clean of skipped levels and missing alt | MANUAL | G |
+| 5.2 | Logical heading order; Audit Panel, scope Sitewide, clean of skipped levels and missing alt (every asset in the library) | GATE 1 + MANUAL | G |
 | 5.3 | WCAG contrast for text, borders, icons and overlays, and for focus, hover and active states | VISUAL | G |
 | 5.4 | Semantic HTML; ARIA roles and labels where needed; unique, descriptive link labels; content organised for screen readers and keyboard navigation | API + VISUAL | G |
 | 5.5 | Alt text on important images; decorative images marked decorative in the media library | API | G |
@@ -227,7 +228,7 @@ Since 9 Nov 2026 the Webflow Way Validator blocks submission on fourteen issues 
 
 | # | Requirement | Check | Src |
 |---|---|---|---|
-| 13.1 | None of the fourteen blocking issues above on any published page; latest Validator run 100% (see 9.2) | MANUAL (run in browser) | G |
+| 13.1 | None of the fourteen blocking issues above on any published page; latest Validator run 100%, on the last publish (see 9.2) | GATE 5 | G |
 | 13.2 | No "Buy", "Get template" or pricing buttons or links; no "More templates" or "All templates" links; no links to other templates | API | G |
 | 13.3 | No floating badges, bars, banners or pop-ups | VISUAL | G |
 | 13.4 | No offers for customisation, support, Figma files or other paid services (Instructions page included) | VISUAL | G |
