@@ -1,17 +1,17 @@
 # Check it like the reviewer: pre-submission gate
 
-Mandatory before every submit and resubmit [H]. Halide got Satisfactory twice (15 and 24 Nov 2026): alt text, unused interactions and tag styles came back as persisting issues because we checked the published HTML and the API, and the reviewer checks inside the Designer.
+Mandatory before every submit and resubmit [H]. Halide got Satisfactory twice (15 and 24 Nov 2026): alt text, unused interactions and tag styles came back after being marked fixed, because we checked the published HTML and the API, and the reviewer checks inside the Designer.
 
 **Never claim done from published HTML for Designer-level rubric items.** Those checks, and the API, are extra evidence only. "Nothing wrong with the values that are set" is not a pass either: check that the required values are set at all.
 
 ## The five checks
 
-Run them in order, after the last edit. Save a screenshot of each panel in the project's evidence folder (`docs/review{N}/evidence/`). No screenshot, no pass. If the Designer can't be opened (signed out, locked), the check stays OPEN and the template is not ready.
+Run them in order, after the last edit. Save a screenshot of each panel in the project's evidence folder (`docs/review{N}/evidence/`; `docs/review0/evidence/` before the first submission). No screenshot, no pass. If the Designer can't be opened (signed out, locked), the check stays OPEN and the template is not ready.
 
 | # | Where | Pass | Screenshot |
 |---|---|---|---|
-| 1 | Designer > Audits, scope **Sitewide** | No "Add alt text" entry. It counts every asset in the library, on a page or not: asset library alts, CMS image fields, Open Graph images, favicon and webclip (their generated sizes too: give them alt, don't delete them) | `gate1-audits` |
-| 2 | Interactions panel, Classic and GSAP | Classic "Clean up" finds nothing (broom greyed out). Every GSAP interaction is used: it has a trigger on an element that exists on a page, CMS templates and Style Guide included. Extra: panel count equals the published GSAP count | `gate2-classic`, `gate2-gsap` |
+| 1 | Designer > Audits, scope **Sitewide** | No "Add alt text" entry ("Add schema markup" may stay: rule 2 bans schema). It counts every asset in the library, on a page or not: asset library alts, CMS image fields, Open Graph images, favicon and webclip (their generated sizes too: give them alt, don't delete them) | `gate1-audits` |
+| 2 | Interactions panel, Classic and GSAP | Classic "Clean up" finds nothing (broom greyed out). No leftover element or page triggers or saved animations. Every GSAP interaction is used: it has a trigger on an element that exists on a page, CMS templates and Style Guide included. Extra: panel count equals the published GSAP count. Leave Version on "Interactions with GSAP" | `gate2-classic`, `gate2-gsap` |
 | 3 | Style panel > tag selector > Typography, for Body, All H1 to H6, All Paragraphs, All Links, All Unordered Lists, All Ordered Lists, All List Items | Font, size, line height, weight and colour are all present and all Variables. An empty value, `inherit` (or any keyword) or a raw value fails. To keep link size inside headings, bind All Links size to a 1em Variable | `gate3-{tag}`, one per selector |
 | 4 | Style selectors > Clean up | Finds nothing ("No unused styles found") | `gate4-styles` |
 | 5 | Webflow Way Validator, run after the last publish | Ready, 100%, on all published pages. Staging is **not** published again after this run; if it is, re-run it | `gate5-validator`, with the run and publish times noted |

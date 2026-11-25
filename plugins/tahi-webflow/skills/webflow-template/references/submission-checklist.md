@@ -60,7 +60,7 @@ Report every item. Never leave one blank.
 
 | # | Requirement | Check | Src |
 |---|---|---|---|
-| 3.1 | Native interactions only; no Classic (IX2) interactions | API (IX3 list) + VISUAL (`Webflow.require('ix2').store.getState().ixData` empty on the published page) | G |
+| 3.1 | Native interactions only; no Classic (IX2) interactions | GATE 2; extra: API (IX3 list), `Webflow.require('ix2').store.getState().ixData` empty on the published page | G |
 | 3.2 | Links and buttons have hover states | VISUAL | G |
 | 3.3 | Interaction names sentence case and descriptive ("Slide nav down on scroll", not "Show nav") | API | G |
 | 3.4 | Hover and press use simple transitions on transform and opacity; complex multi-element interactions only for advanced use | API | G |
@@ -98,7 +98,7 @@ Report every item. Never leave one blank.
 | 5.2 | Logical heading order; Audit Panel, scope Sitewide, clean of skipped levels and missing alt (every asset in the library) | GATE 1 + MANUAL | G |
 | 5.3 | WCAG contrast for text, borders, icons and overlays, and for focus, hover and active states | VISUAL | G |
 | 5.4 | Semantic HTML; ARIA roles and labels where needed; unique, descriptive link labels; content organised for screen readers and keyboard navigation | API + VISUAL | G |
-| 5.5 | Alt text on important images; decorative images marked decorative in the media library | API | G |
+| 5.5 | Alt text on important images; decorative images marked decorative in the media library. Every library asset clears the Audits "Add alt text" list | GATE 1 + API | G + H |
 | 5.6 | No autoplaying media; keyboard navigable; visible focus | VISUAL | G |
 | 5.7 | Follow Webflow's accessibility checklist | MANUAL | G |
 | 5.8 | PageSpeed Accessibility: Good 70 to 90, Exceptional 90 to 100 | VISUAL | R |
@@ -154,7 +154,7 @@ Report every item. Never leave one blank.
 | # | Requirement | Check | Src |
 |---|---|---|---|
 | 9.1 | Custom code only in the allowed places: Webflow Way Validator snippet (required), font smoothing, noindex on Licenses and Changelog only (required there), SVG embeds (with Instructions), GSAP custom code (with "How to Edit GSAP Animations" on Instructions). Nothing else in site settings, page settings or embeds. Client-First V3's `Global / Styles` embeds count as custom code: move what can be native into styles, then delete the embeds and the component | API | G |
-| 9.2 | Webflow Way Validator snippet in Site Settings → Custom Code → Head code; its latest run passes 100% on all published pages; re-run before every submit | MANUAL (run is visible only in the Validator) | G |
+| 9.2 | Webflow Way Validator snippet in Site Settings → Custom Code → Head code; its latest run passes 100% on all published pages; re-run after the last publish and before every submit | GATE 5 | G |
 | 9.3 | No registered scripts; no third-party attribute libraries; no leftover `fs-*` attributes | API | H |
 | 9.4 | Favicon and webclip set | MANUAL | G |
 | 9.5 | Responsive images enabled in Project Settings | MANUAL | G |
