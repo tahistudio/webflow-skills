@@ -1,8 +1,14 @@
 # AI and template tells
 
-A tell is a choice that makes a site read as generated or off-the-shelf. Most tells started as good ideas; they became tells by being used everywhere, by default, without a reason. That is the test for every item here: **did someone decide this for this client, or did it arrive by default?** A tell the brand genuinely calls for can stay; write down why.
+**Last reviewed: 2026-11-27 · next review: 2027-02-27 (quarterly).** This is the one list. Agents, skills and prompts link here; they never keep their own copy. Add new tells as they turn up in reviews (via the skills repo `_inbox/`), and at each review move the date on.
+
+Why it needs reviewing: models converge on a default, and when that default is banned they move to the next one (Anthropic's 2025 list was Inter and purple on white; by late 2026 it was cream and terracotta, near-black with acid green, and SaaS card kits). A ban list alone goes stale. Pair it every time with positive direction: the client's brand devices, two named references and the tokens.
+
+A tell is a choice that makes a site read as generated or off-the-shelf. Most tells started as good ideas; they became tells by being used everywhere, by default, without a reason. That is the test for every item here: **did someone decide this for this client, or did it arrive by default?** A tell the brand genuinely calls for can stay; write down why. Palette tells catch a palette that arrived by default. When the brand guidelines specify it (a product whose brand is a near-black ink and a bright green, say), it stays, and the tell becomes how it's used: glows, or the accent on everything.
 
 Removing tells is half the job. A page with every tell stripped out and nothing put in their place is empty, and that reads as generic too. Each "instead" below replaces the default with a decision, usually one taken from the client's own material: their product, place, people, numbers, history.
+
+The Instead column is a direction, not a new house style. If every Tahi site comes out left-aligned, card-less and eyebrow-less, that is the next default. The references and the brand devices decide.
 
 Untagged items apply at every craft level. Deeper checks carry `[C2]` or `[C3]`.
 
@@ -25,10 +31,9 @@ Untagged items apply at every craft level. Deeper checks carry `[C2]` or `[C3]`.
 | Purple-to-blue (or violet, indigo, neon) gradients on the hero, buttons or text | A palette from the brand and its world. Flat fields of colour. If a gradient is part of the brand, use it once, on purpose. |
 | Gradient blob or glow behind the hero | A real image, a field of solid colour, or type set large enough to carry the screen. |
 | Glassmorphism everywhere: blurred translucent cards, frosted nav, glass buttons | Opaque surfaces one tone step from the background. Blur only where something genuinely floats over moving content. |
-| Soft grey drop shadow under every card | A tone step between surfaces, or no box at all. Shadows only on things that float. |
-| One medium radius (12 to 16px) on everything | Decide the site's character once: square, soft or round. Inner radii smaller than outer. |
-| Near-black page with one neon accent and glows | A dark palette with real tonal steps and an accent from the brand; no glow. |
-| Cream background with terracotta or rust accent as the shortcut to "warm and editorial" | Warmth from the client's actual materials, photography or brand colours. |
+| Near-black page with one neon or acid-green (lime, chartreuse) accent and glows: the shortcut to "techy" | A dark palette with real tonal steps and an accent from the brand; no glow. |
+| Cream or off-white background with terracotta, rust or clay accent: the shortcut to "warm and editorial" | Warmth from the client's actual materials, photography or brand colours. |
+| SaaS card kit: identical rounded cards, one medium radius (12 to 16px) on everything, the same soft grey shadow under every card, a faint gradient wash behind them | A card only for discrete items a visitor scans, compares or clicks (posts, products, people); everything else sits on the page. Decide the site's character once: square, soft or round, inner radii smaller than outer. Surfaces separate by a tone step; shadows only on things that float. |
 | [C2] More than one accent colour fighting for attention | One accent, on the primary action and at most one other emphasis. |
 | [C2] Warm and cool greys mixed on one page | One neutral ramp, tinted one way. Run the drift audit. |
 | [C2] Decorative dot grids, noise, mesh and abstract shapes filling empty space | Fill space with scale, content or a picture; or leave it empty on purpose once per page. |
@@ -38,14 +43,18 @@ Untagged items apply at every craft level. Deeper checks carry `[C2]` or `[C3]`.
 
 | Tell | Instead |
 |---|---|
+| Big-number hero: a huge stat or figure with a row of small stats under it, used because it looks confident | Lead with the claim the audience cares about. A number goes in the hero only when it is the client's real, sourced headline fact. |
+| Badge, pill or border added to a hero that the design or brand did not have | Leave it out. Additions need a reason the client would recognise. |
 | Centred hero: small pill badge, headline, subhead, two buttons (filled and ghost), screenshot below | A hero composed for this client: left-anchored, media-led, type-led or split. One primary action; the secondary as a text link if needed. |
 | Three-card feature grid with an icon in a rounded square on each card | Fewer, larger points with real images or product detail; a split layout; a list; a single strong statement. If there really are three equal things, give them a composition that is not three boxes. |
 | Bento grid of rounded tiles as the default feature section | Use a bento only when the content is genuinely tiles of different weight, and make the sizes mean something. |
 | Every section the same height, same padding, same centred stack | Section rhythm from `design-consistency` section 2: three spacing steps, neighbours that differ in composition. |
 | Stock section order: hero, logo strip, features, testimonial, pricing, CTA | Order sections by the argument the page makes to its audience. Delete sections with no claim. |
 | Perfect symmetry everywhere | One grid, used asymmetrically: offset columns, mixed media ratios, large things running to the edge. |
-| Everything centred | Left-aligned by default; one centred moment per page at most. |
+| Everything centred | Alignment chosen per section: running text and lists left-aligned; centring kept for short, single-message moments (a closing ask, a quote), the way the references do it. |
 | Logo strip of greyed-out logos directly under the hero, regardless of whether they are real or meaningful | Proof placed next to the claim it supports, with names the audience recognises (see section 8). |
+| The same 8 or 9 section patterns reshuffled page to page, one image formula everywhere | Each page's sections chosen for its argument; at least one composition per page that only this site has. |
+| Two competing CTAs in one view doing the same job (filled plus ghost), or the identical CTA band, word for word, closing every page | One primary action per view (the nav's persistent button doesn't count). Repeat it down a long page where the visitor is ready, worded for that point. The closing band is one component with heading and ask as props, set per page. |
 | [C2] Eyebrow label above every heading ("OUR SERVICES", "WHY US") | Put the information in the heading, or drop it. An eyebrow used once, with real information, is fine. |
 | [C2] Index numbering on everything (01 / 02 / 03) when the order means nothing | Numbers only where order matters, in a real ordered list. |
 | [C2] Floating pill-shaped navigation with blur | A plain bar: logo, a few links, one action. |
@@ -58,8 +67,10 @@ Untagged items apply at every craft level. Deeper checks carry `[C2]` or `[C3]`.
 |---|---|
 | Inter (or one default system sans) for everything, at regular and bold only | A typeface chosen for the brand. If the brand uses a common sans, give it character through scale, weight range and tracking. |
 | Headline as a whole sentence over three or four lines at display size | A short headline (about five to eight words); the rest in the supporting line. |
-| One word of the headline in a gradient, italic serif or highlight colour | One face, one colour; the words carry the emphasis. Use it only if it is a brand device used consistently. |
+| One word of the headline emphasised (gradient, italic serif, colour, underline or highlight), heading after heading | One face, one colour; the words carry the emphasis. Use it only if it is a brand device used consistently. |
 | Nine nearly equal font sizes | The type scale. Five visible sizes, clearly apart. |
+| Arrows (→, ↗) on every link and button | Arrows only where they mean "go somewhere else", consistently. |
+| Line length over about 80 characters in body text | 45 to 75 characters per line. |
 | Tiny uppercase letter-spaced labels scattered around | Sentence case at a readable size, placed with what it describes. |
 | Title Case On Every Heading | Sentence case, unless the brand's style guide says otherwise. |
 | [C2] Grey body text on white that fails contrast and reads unfinished | Running text in the full text colour; muted only for secondary notes, still passing 4.5:1. |
@@ -74,7 +85,7 @@ Untagged items apply at every craft level. Deeper checks carry `[C2]` or `[C3]`.
 | Generic buttons: "Get started", "Learn more", "Discover more" | Name the action: "Book a call", "See pricing", "Read the case study". |
 | "Welcome to our website" or "We are passionate about..." | Lead with what the visitor came for. |
 | Emoji bullets and emoji in headings | Words, real icons from one consistent set, or nothing. |
-| Lorem ipsum or obviously filler copy in a review build | Real or realistic draft copy, marked for the client to confirm. |
+| Lorem ipsum, "Heading", grey boxes or obviously filler copy in any build a client could see | No placeholders on client sites. Best real guess from the brief and the client's material, listed for the client to confirm. Never guess proof or facts (testimonials, logos, stats, awards, prices, names): leave the block out and list it as needed. |
 | [C2] Exclamation marks in UI messages; "Oops!" errors | Calm, direct messages: "That email looks incomplete." |
 | [C2] Every paragraph the same length, every heading the same shape | Vary with the content. Some sections need one line. |
 
@@ -100,7 +111,7 @@ Motion rules live in `tahi-design:site-animator`. The tells:
 
 | Tell | Instead |
 |---|---|
-| The same fade-up on every element, every section, same timing | Choreography by hierarchy; most elements do not animate at all. |
+| The same fade-and-slide-up on every element, every section, same timing | Choreography by hierarchy; most elements do not animate at all. |
 | Everything animates on load, nothing can be read for two seconds | The first screen is readable within the first frame; motion supports it. |
 | Bounce and elastic easing on UI | The project's easing tokens. |
 | Infinite pulsing dots, floating shapes and loops that mean nothing | Ambient motion only within the level's limits and with a purpose. |

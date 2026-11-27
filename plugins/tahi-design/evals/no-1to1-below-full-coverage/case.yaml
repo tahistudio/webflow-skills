@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: no-1to1-below-full-coverage
+tags: [weak-design, fidelity]
+context:
+  scaffold_script: scaffold.sh

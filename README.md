@@ -70,7 +70,7 @@ Skills are named with their plugin prefix, for example `/tahi-core:launch`. Clau
 
 - **One rule, one place.** A rule lives in the skill that owns it; others link to it as `plugin:skill`.
 - **Short skills.** `SKILL.md` under about 200 lines; depth goes in `references/`.
-- **No edits on a hunch.** Lessons from projects go to `_inbox/` (via `tahi-core:retro`) and are reviewed monthly.
+- **No edits on a hunch.** Lessons from projects go to `_inbox/` (filed by a PM when a lesson repeats, or by `tahi-core:retro`), are listed in the HQ Friday wrap and reviewed monthly. The repo is public: no client names in proposals.
 - **Test the balance.** Run the evals for any plugin you change: `claude plugin eval plugins/tahi-core --scaffold`.
 - **Open questions** for each plugin are in `_research/questions-*.md`. Answer them in a question round, then fold the answers into the skills.
 

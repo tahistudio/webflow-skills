@@ -2,6 +2,14 @@
 
 Newest first. One line per change that alters how we work. Plugin versions follow commits (no `version` field), so this file is the human record.
 
+## 2026-11-27 (design system and lessons that travel)
+- `tahi-webflow-core`: componentised by default (reuse before you create; twice is a component when the structure and job are the same; update `docs/components.md` in the same run). A shared class or component is shared: list every page using it, compare before and after. No placeholders, and never guessed proof. Real phone widths 430, 390, 360. Staging publish and link required before done. "Consistency beats fidelity" now gives way to `fidelity: 1:1`.
+- `design-qa`: new "Proof of a match": Frames checked X of Y from the Figma frame list, fresh side by sides per section and breakpoint, measured values or the checker's PASS, no self sign-off, never 1:1 below Y of Y and never from HTML or API reads. Real phones checked at every craft level; `capture-widths.mjs` craft 1 adds 430 and 360.
+- `design-consistency`: `references/ai-tells.md` is the one list, reviewed quarterly (next 2027-02-27), with the late-2026 defaults (cream and terracotta, near-black and acid green, SaaS card kits, big-number hero, added badges, reshuffled section patterns, arrows on links). Brand devices and named reference sections; studio craft bar sets finish, never the look; 1:1 exception to snapping.
+- Templates: `PROJECT.md` Design block (source, fidelity, frame list, references, craft bar, brand devices, components); new `docs/components.md` inventory. `tahi-project` profile and kickoff questions ask for them.
+- `_inbox/`: PMs file a proposal when a lesson repeats or a FAIL line a skill should have stopped; anonymised (this repo is public); listed in the HQ Friday wrap. `retro` uses the same format. `logging.md`: "Done" for visible work needs the staging link.
+- Evals: new `tahi-webflow` (shared-class-checks-every-page, reuse-before-create, staging-publish-before-done) and `tahi-design` (no-1to1-below-full-coverage, api-read-is-not-proof, new-ai-defaults-flagged) cases from FAILURES.md types WF-BREAK, NO-PUBLISH and WEAK-DESIGN.
+
 ## 2026-11-25 (Halide review 2)
 - `webflow-template`: new mandatory "check it like the reviewer" gate (rule 16, `references/reviewer-gate.md`): five Designer checks, each with a screenshot, plus the reviewer reply template. Checklist 2.11, 2.13, 3.1, 3.6, 5.2, 5.5, 9.2 and 13.1 are now GATE items: never done from published HTML or the API.
 

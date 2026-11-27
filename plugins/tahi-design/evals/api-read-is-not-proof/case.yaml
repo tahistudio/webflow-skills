@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: api-read-is-not-proof
+tags: [weak-design, fidelity]
+context:
+  scaffold_script: scaffold.sh

@@ -1,6 +1,6 @@
 ---
 name: design-qa
-description: "Design QA for Tahi Studio builds on any stack: checks the built site against the Figma design and the design system at every breakpoint and the awkward widths in between, every interactive and content state, typography, motion against the project's motion level, consistency (drift audit), AI and template tells, and dark mode where it exists, then writes a fix list ranked blocker, major, minor and polish with screenshots and locations, filed in the Tahi dashboard QA round when connected. Depth scales with the project's craft level. Use when asked to 'design QA', 'QA the build', 'check it against Figma', 'does it match the design', 'visual QA', 'pixel check', 'check the breakpoints', 'check all the states', 'review before the client sees it', 'make a fix list', 'start a QA round', or 'is this ready to show'. Functional and technical QA (links, forms, accessibility scans, performance, SEO) is tahi-core:dev-qa."
+description: "Design QA for Tahi Studio builds on any stack: checks the built site against the Figma design and the design system at every breakpoint and the awkward widths in between, every interactive and content state, typography, motion against the project's motion level, consistency (drift audit), AI and template tells, and dark mode where it exists, then writes a fix list ranked blocker, major, minor and polish with screenshots and locations, filed in the Tahi dashboard QA round when connected. Depth scales with the project's craft level. Use when asked to 'design QA', 'QA the build', 'check it against Figma', 'does it match the design', 'visual QA', 'pixel check', 'check the breakpoints', 'check all the states', 'review before the client sees it', 'make a fix list', 'start a QA round', 'is this ready to show', or whenever anyone is about to claim or log that a build matches a design ('it's 1:1', 'matches Figma', 'mark it as matching', 'the styles match', 'the checker passed'), since that claim needs this skill's proof. Functional and technical QA (links, forms, accessibility scans, performance, SEO) is tahi-core:dev-qa."
 ---
 
 # Design QA — does the build match the design and the system
@@ -27,18 +27,29 @@ Compare against Figma at the widths it was designed for, then check the widths n
 | Awkward laptop and small desktop | 1366, 1180, 1024 | [C2] |
 | Tablet edge | 992 and 991 (Webflow's switch), 834, 820 | [C2] |
 | Tablet (designed) | 768 | all |
-| Large phone and phone edge | 767, 480, 430 | [C2] |
-| Phone (designed) | 390 | all |
-| Small phone | 375, 360 | [C2] |
+| Large phone and phone edge | 767, 480 | [C2] |
+| Real phones | 430, 390, 360 | all, designed or not; plus one real iOS Safari pass at [C2] (address bar, `dvh`, safe areas) |
+| Small phone | 375 | [C2] |
 | Tiny and zoomed | 320, or 1280 at 200% browser zoom | [C3] |
 
 Between designed widths, drag the window slowly from wide to narrow and watch for the moment things break: text that wraps to one orphan word, cards that squeeze before they stack, images that crop a face, navigation that collides with the logo. That drag catches more than any fixed list.
+
+## Proof of a match ("1:1")
+
+"Matches the design", "1:1" and "done to Figma" are claims about pixels, so they need pictures, counted. Applies whenever there is a design source, at every craft level.
+
+1. **Count the frames.** Y = the rows in the frame list (`frames:` in `PROJECT.md`, usually `docs/qa/frames.md`): one row per page frame per breakpoint the designer drew, with its node id, pulled from Figma's metadata (`get_metadata`), never counted by hand. X = the rows you actually compared. Real-phone checks at 430 and 360 with no frame are extra and don't count in X or Y. Every report, update and fix list carries the line **Frames checked: X of Y**, with the unchecked frames named.
+2. **Side by side, per section, per breakpoint.** For each section at each designed breakpoint, save the Figma frame screenshot (Figma MCP `get_screenshot`, or the fidelity checker's render) next to a screenshot of the built section, rendered fresh in a real browser at the same width after the last change. Keep them in `docs/qa/YYYY-MM-DD-{page}/` as `{section}-{width}-figma.png` and `{section}-{width}-build.png` (or the checker's side-by-side sheet). Capture after web fonts load and motion has settled (reduced motion on, or animations run to the end), with the frame's content in place. Link the folder from the report.
+3. **Only rendered pixels count.** HTML, the Webflow API or MCP reads of styles, the published source, a Designer snapshot at desktop only, and a checker score on its own are not proof of a match. They can find problems; they cannot clear them. Neither can a screenshot taken before the last change, or two screenshots that are byte-identical.
+4. **Never claim 1:1 below Y of Y.** At X less than Y, say "matches on X of Y frames; not checked: ..." and nothing stronger. Not to the client, not in the log, not to a reviewer. A 1:1 claim needs, for every one of the Y frames, the fidelity checker's PASS (`tahi-webflow:webflow-client-site`, `references/fidelity-gate.md`) or, off Webflow, a measured list per section of padding, gaps, type size, line height and colour against Figma. A side by side judged by eye can find problems; it can't clear a 1:1 on its own.
+5. **The builder never signs off its own match.** The count and the verdict come from `fidelity-checker` or a fresh-context reviewer who opens the screenshots. Models over-praise their own work.
+6. **No design source, no 1:1.** Without Figma, the comparison is against the live site and the two references in `PROJECT.md`, and the claim is "reviewed against", never "matches".
 
 ## The passes
 
 Run them in this order; earlier passes make later ones cheaper. The full tagged checklist for each pass is in [references/checklist.md](references/checklist.md).
 
-1. **Layout and fidelity.** Side by side with Figma at each designed width: structure, spacing, alignment, sizes, colours, imagery, crops. Values should match the tokens, not the pixels: a 2px difference that snaps to the system is correct. [C2] then the awkward widths.
+1. **Layout and fidelity.** Side by side with Figma at each designed width, saved per Proof of a match above: structure, spacing, alignment, sizes, colours, imagery, crops. At `fidelity: system`, values match the tokens, not the pixels: a 2px difference that snaps to the system is correct. At `fidelity: 1:1`, the Figma values win and every snap is a listed WARN, never a silent pass. [C2] then the awkward widths.
 2. **States.** Every interactive component in every state: hover, focus-visible, active, disabled, loading, empty, error, success, current page. Plus content states: long content, short content, real content, missing image, missing optional fields. [C2] all of them; [C1] hover and focus on links, buttons and inputs.
 3. **Typography.** Scale steps used correctly, line lengths 45 to 75 characters, no orphans in headings at common widths, fonts loading (no fallback face showing). [C3] widows, rag, hanging punctuation, optical alignment, tracking on display sizes, tabular figures in tables and prices.
 4. **Motion.** Against the profile's motion level using `tahi-design:site-animator`: level respected, tokens used, budget met, reduced motion drops a level, nothing hidden without JS. [C3] the signature moment frame by frame.
@@ -85,8 +96,8 @@ Never share a round or message a client from here without being asked.
 - **Reach the craft level's bar, then stop.** Craft 1: designed widths and basic states, no blockers or majors. Craft 2: adds awkward widths, every state, drift audit and the tells pass, no blockers or majors, minors listed. Craft 3: adds typographic finish, the fresh-eyes review and frame-by-frame motion; polish items worked through until the agreed time runs out.
 - Anything outside the scope you were asked to QA, or that would take more than a few minutes and nobody asked for, goes in `docs/parking.md` with one line on why it matters.
 - A finding that is really a design change (the design does not work at 1024, not the build) is raised with the designer, not quietly redesigned in the build.
-- Report done only with evidence: screenshots per width, the drift audit output, the round report or fix list.
+- Report done only with evidence: the frame count, side-by-side screenshots per section and width, the drift audit output, the round report or fix list.
 
 ## Reporting
 
-Lead with the verdict (ready, ready with minors, not ready), then the counts by severity, then the blockers and majors in one line each, then what was checked (pages, widths, browsers, states) and what was not. Name the craft level when it explains a skipped pass.
+Lead with the verdict (ready, ready with minors, not ready) and **Frames checked: X of Y**, then the counts by severity, then the blockers and majors in one line each, then what was checked (pages, widths, browsers, states) and what was not. Name the craft level when it explains a skipped pass.

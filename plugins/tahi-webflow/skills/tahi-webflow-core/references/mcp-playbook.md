@@ -170,7 +170,7 @@ That object holds `events` (trigger type, target element or style ids, action li
 - `element_snapshot_tool` needs the Designer tab open and in the foreground, renders desktop only, and does not run embeds or custom code. First snapshot may show fallback fonts; re-snapshot.
 - Full-page composites catch overlay and layering problems that isolated section snapshots hide.
 - Published `.webflow.io` pages cannot be fetched by the agent's fetch tools; use a browser tool or ask the user to check.
-- Publish to the `.webflow.io` staging domain freely when a rendered check needs it. Never publish to a custom domain without explicit confirmation (`tahi-core:launch`).
+- Publish to the `.webflow.io` staging domain freely when a rendered check needs it, and always before reporting done, with the link (`tahi-webflow-core`). Never publish to a custom domain without explicit confirmation (`tahi-core:launch`).
 
 ## Gotchas learned on a client build (Nov 2026)
 - **Dynamic CMS links.** A Link block inside a Collection List cannot get a working "Collection page" link through the API: the stored `collectionPage` mode publishes as a literal relative href (e.g. `news`). Fix: add a CMS field of type **Link** (e.g. "Page Link") holding `/news/<slug>` on every item, and bind the link setting to it with `data_element_settings_tool set_settings {key:"link", binding:{source_type:"cms", collection_id, field_id}}`. For a component instance (Button) use `data_component_props_tool set_component_instance_prop_values` with `type:"bindable"`. `href` is a reserved attribute name; a PlainText field cannot bind to a link. Keep Page Link in sync with the slug.

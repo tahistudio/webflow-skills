@@ -40,6 +40,9 @@ hosting, ssl, cdn, site backups, uptime
 ## Audience
 Who the site is for, in one or two lines. Industry. Anything about their tolerance for motion or novelty.
 
+## Design
+source (figma · live-site · references · none), fidelity (1:1 · system), frames (the Figma frame list, `docs/qa/frames.md`), references (named sections and what to take from each), craft bar, brand devices to keep, components (`docs/components.md`). Rules: `tahi-design:design-consistency` and `tahi-design:design-qa`.
+
 ## Scope
 In: ...
 Out: ...
@@ -64,8 +67,9 @@ Fill in everything the brief, the conversation, the repo, the Figma file and the
 5. **What does it connect to?** Forms, CRM, booking, email, analytics, APIs. (integrations flag)
 6. **Who is the audience, and how adventurous can it be?** (motion and craft)
 7. **Is this a showcase piece for us, or a solid workhorse?** (craft)
-8. **How many people sign off, and how big is the job?** (process)
-9. **What is explicitly out of scope?**
+8. **Is the Figma exact (1:1), or a guide we can tidy to the system?** Which sites or sections do you like, and what about them? What on your current site must we keep? (Design block: fidelity, references, brand devices)
+9. **How many people sign off, and how big is the job?** (process)
+10. **What is explicitly out of scope?**
 
 If a stack is not yet chosen, run `tahi-core:stack-picker` after the intake.
 

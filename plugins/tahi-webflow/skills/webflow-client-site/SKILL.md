@@ -40,7 +40,7 @@ References:
 
 - **Whole system first, then sections.** A section built before the token, utility and component system is complete gets rebuilt. Scan every page of the design before building any of it.
 - **One section at a time, slowly.** Each section must be high quality on its own, in the context of its page, and in the context of the site. Never batch many frames into one pass.
-- **Snap to the system.** Design values within the core tolerance snap to existing tokens. New tokens only for genuinely new, recurring values.
+- **Snap to the system.** Design values within the core tolerance snap to existing tokens. New tokens only for genuinely new, recurring values. At `fidelity: 1:1` the source wins instead and every snap is listed (`tahi-design:design-consistency` section 5).
 - **The client will edit this.** Every repeated block is a component with tooltipped props; controls come through sub-component variants; builder-only parts end in ` (dev)`; nothing is exposed that lets a client drift off-system.
 - **SEO and schema are part of the build**, not a follow-up.
 
@@ -59,9 +59,9 @@ Audit the Webflow site per the core workflow. Read the framework skill's invento
 ## Phase 1 — Design scan and system setup
 
 1. **Scan** every frame per the breakdown reference. Produce: colour list, type roles, spacing values, radii, shadows, breakpoints drawn, a section inventory per page, and a first pass at which blocks repeat.
-2. **Tokens**: map colours, type, spacing, radius, shadow onto variables, snapping per tolerance. Create modes for responsive values and for any theme or dark sections.
+2. **Tokens**: map colours, type, spacing, radius, shadow onto variables, snapping per tolerance (unless `fidelity: 1:1`). Create modes for responsive values and for any theme or dark sections.
 3. **Utilities**: extend the framework's utilities for any recurring value the scan found. Add each to the style guide.
-4. **Components list**: from the repeat analysis, write a spec per component before building it: name, group, description, open or closed, props with groups and tooltips, variants, slots, nested components, which parts are ` (dev)`.
+4. **Components list**: from the repeat analysis (anything that appears twice), write the project's `docs/components.md` inventory, then a spec per component before building it: name, group, description, open or closed, props with groups and tooltips, variants, slots, nested components, which parts are ` (dev)`.
 5. **Style guide and components page** complete and visible. Navbar, Footer, Button and CTA components built and placed on the page skeleton (Client-First V3: `Template / Core Structure`; otherwise the project's Base Structure page).
 6. **Pages** created from the page skeleton with title, slug, folder, SEO title and description, Open Graph.
 
@@ -71,7 +71,7 @@ Only when all of this exists does section building start.
 
 For each section, in page order, top to bottom:
 
-1. Decide: instance of an existing component, new component (repeats elsewhere), or one-off section. Reuse first. Check whether a section already built elsewhere on the site covers it.
+1. Decide: instance of an existing component, new component (repeats elsewhere), or one-off section. Reuse first: read `docs/components.md` and check whether a section already built elsewhere covers it. Update the inventory in the same run.
 2. Build structure with the framework's skeleton and real classes created as styles first. Flat DOM, no empty divs.
 3. Content: real copy from the design or client, images by asset with alt text, real links. Placeholder text is a bug.
 4. Props and variants: expose per-instance values; group and tooltip; expose colour and spacing through sub-component variants only.
@@ -102,7 +102,7 @@ Run the core checklist per page and per site. Add for client sites:
 - All ` (dev)` components and props hidden from Marketers; slot restrictions set where needed.
 - Client-facing components have descriptions; a short client guide is written (where to add sections, what each prop does, what not to touch).
 - On Client-First projects, the Client-First launch checklist (`client-first-webflow` › references/launch-checklist.md) run in full, with its project-settings and post-launch items handed to the user as a list. On other frameworks, use it as the go-live list anyway; it is framework-neutral apart from naming.
-- Publish to the `.webflow.io` staging domain whenever it helps to check the work. The user confirms embeds, animation and mobile there, and the custom-domain publish goes through `tahi-core:launch`.
+- Publish to the `.webflow.io` staging domain whenever it helps to check the work, and always before reporting done, with the link. The user confirms embeds, animation and mobile there, and the custom-domain publish goes through `tahi-core:launch`.
 
 ## Reporting
 

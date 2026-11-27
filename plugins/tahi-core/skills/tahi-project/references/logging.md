@@ -18,6 +18,7 @@ Newest entry at the top. One entry per working session or meaningful milestone. 
 Rules:
 - Write it at the end of a session or when a piece is done, not after every small change.
 - "Verified" lists evidence, not hopes. If nothing was verified, say so.
+- "Done" for visible work needs the staging or preview link (for Webflow, the `.webflow.io` publish) and the widths checked there. Not published means not done; say "built, not yet on staging".
 - Link dashboard requests, PRs and decisions instead of repeating them.
 - When the file gets long (more than about a year), move old entries to `docs/log-archive/YYYY.md`.
 

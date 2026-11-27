@@ -17,14 +17,15 @@ Tags follow `tahi-core:tahi-project` (`references/tiers.md`). An item applies on
 
 ## 1. Layout and fidelity
 
-- [ ] Each section matches its Figma frame at each designed width: structure, order, alignment, relative sizes.
+- [ ] Each section matches its Figma frame at each designed width: structure, order, alignment, relative sizes. Checked side by side from fresh screenshots, counted as frames X of Y (SKILL.md, Proof of a match).
+- [ ] Real phone widths 430, 390 and 360 checked on every page, whether or not the design has a frame for them.
 - [ ] Spacing uses the scale: section padding is one of the three section steps; gaps inside sections are smaller than gaps between them.
 - [ ] Colours are the right roles (accent on the primary action, muted text where designed) and come from tokens.
 - [ ] Container widths and page margins are consistent page to page; nothing touches the viewport edge unless designed to bleed.
 - [ ] No horizontal scroll at any width (check 320 to 1920).
 - [ ] Navigation: logo, links and action never collide; the mobile menu opens, scrolls if long, closes, and traps nothing.
 - [ ] Footer matches the design and holds at every width.
-- [ ] [C2] Awkward widths (1366, 1180, 1024, 991, 834, 820, 767, 480, 430, 375, 360): no squeezed cards, no orphan words in headings, no collisions, no awkward single items on a row.
+- [ ] [C2] Awkward widths (1366, 1180, 1024, 991, 834, 820, 767, 480, 375): no squeezed cards, no orphan words in headings, no collisions, no awkward single items on a row.
 - [ ] [C2] Grids reflow sensibly: four columns go to two before one; uneven last rows look deliberate.
 - [ ] [C2] Sticky elements (header, sidebars) do not cover content or anchors; anchor links land with the heading visible.
 - [ ] [C2] [webflow] Layout values come from classes and variables visible in the Designer, per `tahi-webflow:tahi-webflow-core`.

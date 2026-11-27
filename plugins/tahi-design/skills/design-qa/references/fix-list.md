@@ -11,6 +11,7 @@ Save as `docs/qa/design-qa-YYYY-MM-DD.md` when there is no dashboard round. When
 **Build:** {staging URL} · **Design:** {Figma link} · **Round:** {dashboard link or "none"}
 **Levels:** craft {n}, motion {n} · **Checked by:** {name}
 
+**Frames checked:** {X} of {Y} · not checked: {frames} · side by sides: `docs/qa/{date}-{page}/`
 **Scope checked:** {pages} at {widths} in {browsers}; states {all | basic}; drift audit {yes | no}; tells pass {yes | no}; dark mode {yes | n/a}
 **Not checked:** {what, and how to check it}
 
@@ -22,7 +23,7 @@ Save as `docs/qa/design-qa-YYYY-MM-DD.md` when there is no dashboard round. When
 
 1. **{What is wrong; what right looks like.}**
    Where: {URL} · {section} · `{selector or class}` · {width / state}
-   Evidence: ![build]({screenshot path}) · Figma: {frame link or token}
+   Evidence: ![build]({fresh screenshot path}) beside ![figma]({frame screenshot path}) · token: {token}
    Owner: {design | build}
 
 ## Major

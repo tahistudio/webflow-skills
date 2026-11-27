@@ -45,9 +45,9 @@ Rhythm is what makes a page read as one piece instead of a stack of blocks.
 ## 3. Component discipline
 
 - **Variant before new.** Before building anything, check whether an existing component with a new variant does the job. A new component needs a structural difference, not a cosmetic one.
-- **Three repeats is a component.** The third time a pattern appears, stop and make it one, then replace the first two.
+- **Twice is a component, when it is the same thing.** The second time the same structure does the same job, make it a component and swap the first copy for an instance. Looking alike is not enough: if fitting both needs toggles to hide parts, or a variant per page, it is two components sharing classes. Past about 3 variants or 2 hide-toggles, split it.
 - **States belong to the component.** Hover, focus-visible, active, disabled, loading, empty and error are designed with it, not patched in at QA.
-- **Keep a component inventory** in the project (`docs/components.md`, or the Components page in Webflow and Figma): name, variants, where used. Read it before building.
+- **Keep a component inventory** in the project's `docs/components.md` (template: `templates/project/docs/components.md` in the skills repo): components, props and variants, shared classes and the pages that use them, one-offs with their reason. Read it before building; update it in the same run as the change.
 - **No one-off overrides.** A component that needs a tweak on one page gets a variant or a prop. A class bolted on to fix one instance is drift.
 
 Webflow specifics (props, slots, variants, `(dev)` naming) live in `tahi-webflow:tahi-webflow-core`.
@@ -64,7 +64,9 @@ The same token has the same name in Figma, in CSS and in Webflow, give or take e
 
 ## 5. Snapping off-system values
 
-Designs arrive with values a few pixels off the system. Snap them; consistency beats fidelity.
+Designs arrive with values a few pixels off the system. By default (`fidelity: system`), snap them; consistency beats fidelity.
+
+**Exception: `fidelity: 1:1` in `PROJECT.md`.** When the client or project has named a design source as 1:1 (usually Figma), the source wins. Build to its values, snap only where the source is itself inconsistent (two values for the same job), and list every snap in the report so the designer can confirm it. Steps 1 to 3 below don't apply: an off-scale source value becomes a named variable (a one-off if it appears once), never a raw value. If `fidelity` is unset and there is a Figma, ask once; don't assume system. A 1:1 claim needs the proof in `tahi-design:design-qa` (Proof of a match).
 
 1. **Within tolerance, snap.** A value within 4px or about 5 percent of the larger value (whichever is greater) of an existing token becomes that token. 141px and 145px both snap to a 140px token; 8px and 13px do not merge. This is the same tolerance `tahi-webflow:tahi-webflow-core` uses.
 2. **Outside tolerance and it recurs, mint a token.** Add it to the scale in Figma and code together, and log it in `docs/decisions.md`.
@@ -95,7 +97,9 @@ Fix drift at the source: replace the raw value with the token in the component o
 
 ## 7. Distinctive, not generic
 
-Consistent is not the same as good. A site can be perfectly on-system and still look like every other template. [references/ai-tells.md](references/ai-tells.md) lists the visual, layout, copy, imagery, motion and interaction tells of AI-generated and template sites, each with what to do instead.
+Consistent is not the same as good. A site can be perfectly on-system and still look like every other template.
+
+**Generic comes from dropping what was theirs.** Before designing, write down the brand devices to keep (`PROJECT.md` Design block): the client's own marks, shapes, colours, photography, motion and tone from the live site and brand. A redesign keeps the old feel and character and moves it forward; it never swaps it for a clean template. Work against the named reference sections, saying what is taken from each, not adjectives ("modern", "premium"). When there are none, ask for two before designing. The studio craft bar (`PROJECT.md` `craft bar`) sets the finish, never the look; copying it puts every client in the same agency style. [references/ai-tells.md](references/ai-tells.md) lists the visual, layout, copy, imagery, motion and interaction tells of AI-generated and template sites, each with what to do instead.
 
 - [C2] Before a design is shown to the client, run the tells list over it. Fix what applies.
 - [C3] Fresh-eyes review: look at full-page screenshots at desktop and phone with the tells list beside you, as if it were a competitor's site. Name the one thing on each page that belongs only to this client. If you cannot, the page needs an idea, not more polish.

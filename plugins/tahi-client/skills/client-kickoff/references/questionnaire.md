@@ -49,6 +49,7 @@ Ask the ones that apply.
 
 - Do you have brand guidelines, a logo as SVG, and the brand fonts? Do the font licences cover use on your website?
 - Anything about the brand we should never do?
+- Is the design file exact (we match it 1:1), or a guide we can tidy? Which two or three sites, or parts of sites, do you like, and what about them? What on your current site feels most like you and must stay?
 
 **People**
 

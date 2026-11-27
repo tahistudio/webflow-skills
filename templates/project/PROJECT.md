@@ -33,6 +33,17 @@ hosting, ssl, cdn
 ## Audience
 {Who it is for. Industry. Tolerance for motion and novelty.}
 
+## Design
+source: figma            # figma · live-site · references · none
+fidelity: {1:1 | system}   # ask at kickoff, never assume. 1:1 (the source wins, snaps are listed) · system (snap to tokens)
+frames: docs/qa/frames.md   # every Figma frame in scope (page, breakpoint, node id), pulled from Figma get_metadata, never typed. Y = its row count
+references:              # 2 to 3 named sections (URL + what to take from each) the client likes, plus the live site for a redesign. Character comes from these
+  - 
+craft bar: Webstacks, Flowout, Flow Ninja, Broworks   # finish to match, never a look to copy
+brand devices to keep:   # the client's own marks, shapes, colours, photography or motion that make it theirs
+  - 
+components: docs/components.md   # inventory of components, variants and shared classes
+
 ## Scope
 In:
 - 

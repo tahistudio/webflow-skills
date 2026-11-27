@@ -25,21 +25,15 @@ Pull facts from the log and the dashboard (time, requests, QA rounds) rather tha
 
 ## 2. Propose skill changes
 
-For each lesson that should change how every project runs, write a proposal:
-
-```markdown
-## {date} · {project} · {skill name}
-Problem: what happened, with the evidence.
-Proposed change: the rule to add, change or delete, word for word.
-Scope: which levels or stacks it applies to (tags).
-```
+For each lesson that should change how every project runs, write a proposal in the format in the skills repo's `_inbox/README.md` (heading `## {date} · {skill name} · {FAIL type}`, then Problem, Seen in, Proposed change, Check, Scope, Filed by). No client name anywhere in it.
 
 Where it goes:
 
-- **The user has a local clone of the skills repo** (`tahistudio/webflow-skills`): add the file to its `_inbox/` folder as `YYYY-MM-DD-{project}-{topic}.md`. Do not edit the skills directly from a project.
+- **The user has a local clone of the skills repo** (`tahistudio/webflow-skills`): add the file to its `_inbox/` folder as `YYYY-MM-DD-{topic}.md`, in the format in `_inbox/README.md`. Do not edit the skills directly from a project.
+- **The repo is public.** Anonymise every proposal: "a client", never the client's name, people, URLs, amounts or copy. Point at evidence by its path in the private records.
 - **Otherwise:** draft it as a GitHub issue for `tahistudio/webflow-skills` and show it to the user. File it only when they say so.
 
-Proposals are reviewed and merged or deleted in a monthly pass (see the repo's README). That keeps the skills tight: one place per rule, nothing added on a hunch.
+You don't have to wait for a retro: a PM files a proposal the moment a lesson repeats in a second project, or a `FAIL:` line a skill should have prevented goes into LESSONS.md. Proposals are listed in the HQ Friday wrap and reviewed and merged or deleted in a monthly pass (see the repo's README). That keeps the skills tight: one place per rule, nothing added on a hunch.
 
 ## 3. Clean up
 

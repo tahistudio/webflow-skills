@@ -21,7 +21,7 @@ Also read the Figma variables and text styles if the file has them; they are the
 
 ## 2. Snap values to tokens
 
-For every design value, find the nearest existing token. Snap when the difference is within about 5 percent of the larger value or 4px, whichever is greater. 141 snaps to 140; 145 snaps to 140; 13 does not snap to 8. When a value is outside tolerance and appears twice or more, create a token. When it appears once, ask whether it matters; usually it snaps to the nearest token anyway and the designer will not notice.
+For every design value, find the nearest existing token. Snap when the difference is within about 5 percent of the larger value or 4px, whichever is greater. 141 snaps to 140; 145 snaps to 140; 13 does not snap to 8. When a value is outside tolerance and appears twice or more, create a token. When it appears once, ask whether it matters; usually it snaps to the nearest token anyway and the designer will not notice. At `fidelity: 1:1` the source wins instead and every snap is listed (`tahi-design:design-consistency` section 5).
 
 Type roles: fit the design's styles into the framework's role set. Two styles within tolerance of each other are one role. A style that fits no role and recurs becomes a new role, created fully (variable, mode, utility, component variant).
 
