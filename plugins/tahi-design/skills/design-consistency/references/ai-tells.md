@@ -50,6 +50,7 @@ Untagged items apply at every craft level. Deeper checks carry `[C2]` or `[C3]`.
 | Three-card feature grid with an icon in a rounded square on each card | Fewer, larger points with real images or product detail; a split layout; a list; a single strong statement. If there really are three equal things, give them a composition that is not three boxes. |
 | Bento grid of rounded tiles as the default feature section | Use a bento only when the content is genuinely tiles of different weight, and make the sizes mean something. |
 | Every section the same height, same padding, same centred stack | Section rhythm from `design-consistency` section 2: three spacing steps, neighbours that differ in composition. |
+| The same split (heading or image on one side, content on the other) section after section, varied only by background colour | Write the composition list. Mix in a centred statement, a full-width visual, a table, a bento where sizes mean something, a single big quote or number. A colour swap is not a new composition. |
 | Stock section order: hero, logo strip, features, testimonial, pricing, CTA | Order sections by the argument the page makes to its audience. Delete sections with no claim. |
 | Perfect symmetry everywhere | One grid, used asymmetrically: offset columns, mixed media ratios, large things running to the edge. |
 | Everything centred | Alignment chosen per section: running text and lists left-aligned; centring kept for short, single-message moments (a closing ask, a quote), the way the references do it. |

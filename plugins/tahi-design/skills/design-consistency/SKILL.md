@@ -37,6 +37,7 @@ Rhythm is what makes a page read as one piece instead of a stack of blocks.
 - **Three section spacing steps.** `section-sm`, `section-md`, `section-lg`, each mapped to the spacing scale and fluid. Default to `md`; `lg` for the hero and the one moment that needs air; `sm` for bands that belong to the section above. The gap between sections is always clearly larger than any gap inside one.
 - **A small set of section types.** Most sites need six to ten: hero, statement, split (media and text), list or grid, proof, process, CTA band, FAQ, long-form text, footer. Every page is assembled from these. A new type needs a reason that would hold for a second page.
 - **Neighbours differ.** Two adjacent sections never share a composition. Vary layout, scale or field colour, not the spacing.
+- **Composition count, not colour.** A change of background alone does not make two sections different. Before showing a page, write each section's composition in two or three words (split: heading left, content right; centred statement; full-bleed image; bento; list; carousel; table; quote). Fail the page if any composition appears more than twice, or twice in a row, or if more than half the sections are left/right splits. Liam caught this on 27 Nov 2026: every section was a split with only the field colour changing.
 - **Fixed heading and body pairings.** H1 with lead text, H2 with large body, H3 with body. The same pairing always carries the same spacing between heading and text, taken from the scale.
 - **Field colour changes are deliberate.** Background roles alternate in a pattern you could explain (the proof band is always dark, say), never a random dark section in a light page.
 - **Two or three left edges per page.** Text blocks line up on the grid; centred text is one moment per page at most.
@@ -115,6 +116,7 @@ Optional extras for people who have them installed: the third-party `design-tast
 - [ ] Token names match across Figma, code and Webflow.
 - [ ] Section spacing uses the three section steps; gaps inside sections are smaller than gaps between them.
 - [ ] Adjacent sections differ in composition.
+- [ ] Composition list written per section; no composition more than twice, never twice in a row, splits at most half the page; colour changes don't count.
 - [ ] Repeated patterns (three or more) are components; one-offs are variants.
 - [ ] [C2] Drift audit run on each template page; counts within the healthy column, or the exceptions explained.
 - [ ] [C2] AI-tells pass done; fixes made or reasons recorded.
