@@ -12,7 +12,7 @@ Use the traffic lights from `tahi-design:design-partner`. Here they are the stat
 | Light | Status | Means |
 |---|---|---|
 | 🔴 Red | Needed now | Not started, and something else waits on it, or it's due. Also anything broken: fails contrast, a font with no licence, a file no one can find |
-| 🟡 Yellow | Being made, in review, or later | Being made, made and waiting for review or sign-off, or not started yet but nothing waits on it so far. (In Figma, a frame still being designed is 🔴 In progress, meaning "don't build from it": that is a frame status, `tahi:tahi-figma`, not a brand item status.) |
+| 🟡 Yellow | Being made, in review, or later | Being made, made and waiting for review or sign-off, or not started yet but nothing waits on it so far. |
 | 🟢 Green | Signed off | Approved by the owner, in the guidelines, and the source file is in the library |
 | ⚪ White | Not needed | Out of scope for this brand, with the reason written next to it |
 
