@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: copy-change-synced-to-figma
+tags: [fidelity, copy-sync]
+context:
+  scaffold_script: scaffold.sh

@@ -147,6 +147,15 @@ Keep stacking shallow: one to two classes ideal, three acceptable, four is the c
 
 The API cannot create Webflow's native Navbar, Slider, Tabs, Dropdown or Lightbox. When a build needs one, pause, tell the user exactly what to add in the Designer and where, then continue once it exists. Keep these native; do not substitute a scripted equivalent unless the user chooses to.
 
+### Copy sync: Webflow back to Figma
+
+When the design source is Figma, Figma stays the source, so copy that changes in Webflow goes back into Figma. Otherwise every later 1:1 check drifts.
+
+- **When:** any run that changes copy in Webflow, or finds that the client or a CMS edit changed it: page text, component props, CMS items shown on a designed page.
+- **What:** find the matching Figma text node (same section, the nearest text with the old wording or the same style and place) and update its characters through the Figma MCP. Text only: never change styles, layout, components or anything else in the file. Mention the designer on the change if the file has one.
+- **Or list it:** when `PROJECT.md` says `figma copy sync: list`, the match is unclear, the Figma MCP isn't connected or has no edit access, or the file belongs to a designer who hasn't agreed to agent edits, list each change for the designer instead: page, section, Figma node if known, old text, new text.
+- **Record it:** one line per sync in `docs/components.md` Changes (or the project log): date, page, section, synced or listed. Report it with the build.
+
 ### Working through the Webflow MCP
 
 The MCP is the preferred build path. Its gotchas are collected in [references/mcp-playbook.md](references/mcp-playbook.md). The rules that matter most:

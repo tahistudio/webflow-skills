@@ -1,6 +1,6 @@
 # tahi-webflow evals
 
-Cases built from the HQ FAILURES.md types that hit Webflow builds: `WF-BREAK` (shared classes edited without checking the other pages), `NO-PUBLISH` (finished but not on staging with a link) and `WEAK-DESIGN` (work not componentised). Each seeds a fictional client (Harbour Joinery) with a scaffold, so pass `--scaffold`:
+Cases built from the HQ FAILURES.md types that hit Webflow builds: `WF-BREAK` (shared classes edited without checking the other pages), `NO-PUBLISH` (finished but not on staging with a link) and `WEAK-DESIGN` (work not componentised; 1:1 checks drifting from the design source when client copy isn't synced back to Figma). Each seeds a fictional client (Harbour Joinery) with a scaffold, so pass `--scaffold`:
 
     claude plugin eval plugins/tahi-webflow --scaffold
 
