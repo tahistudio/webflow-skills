@@ -34,6 +34,7 @@ Untagged items apply at every craft level. Deeper checks carry `[C2]` or `[C3]`.
 | Near-black page with one neon or acid-green (lime, chartreuse) accent and glows: the shortcut to "techy" | A dark palette with real tonal steps and an accent from the brand; no glow. |
 | Cream or off-white background with terracotta, rust or clay accent: the shortcut to "warm and editorial" | Warmth from the client's actual materials, photography or brand colours. |
 | SaaS card kit: identical rounded cards, one medium radius (12 to 16px) on everything, the same soft grey shadow under every card, a faint gradient wash behind them | A card only for discrete items a visitor scans, compares or clicks (posts, products, people); everything else sits on the page. Decide the site's character once: square, soft or round, inner radii smaller than outer. Surfaces separate by a tone step; shadows only on things that float. |
+| **Never, at any craft level (Liam, 27 Nov 2026):** a border, stripe or accent bar on one side of a card, callout, quote or note (`border-left` or `border-top` only, a coloured rail down one edge). One of the clearest AI tells | A full border all round at one weight, a tone-step surface with no border, or no box at all. Never a one-sided border, even when the brand colour is used for it. |
 | [C2] More than one accent colour fighting for attention | One accent, on the primary action and at most one other emphasis. |
 | [C2] Warm and cool greys mixed on one page | One neutral ramp, tinted one way. Run the drift audit. |
 | [C2] Decorative dot grids, noise, mesh and abstract shapes filling empty space | Fill space with scale, content or a picture; or leave it empty on purpose once per page. |
@@ -44,7 +45,7 @@ Untagged items apply at every craft level. Deeper checks carry `[C2]` or `[C3]`.
 | Tell | Instead |
 |---|---|
 | Big-number hero: a huge stat or figure with a row of small stats under it, used because it looks confident | Lead with the claim the audience cares about. A number goes in the hero only when it is the client's real, sourced headline fact. |
-| Badge, pill or border added to a hero that the design or brand did not have | Leave it out. Additions need a reason the client would recognise. |
+| Badge, pill or border added to a hero that the design or brand did not have, including a row of small pill chips listing selling points under the hero text | Leave it out. Additions need a reason the client would recognise. Put selling points in the copy or a plain list. |
 | Centred hero: small pill badge, headline, subhead, two buttons (filled and ghost), screenshot below | A hero composed for this client: left-anchored, media-led, type-led or split. One primary action; the secondary as a text link if needed. |
 | Three-card feature grid with an icon in a rounded square on each card | Fewer, larger points with real images or product detail; a split layout; a list; a single strong statement. If there really are three equal things, give them a composition that is not three boxes. |
 | Bento grid of rounded tiles as the default feature section | Use a bento only when the content is genuinely tiles of different weight, and make the sizes mean something. |
