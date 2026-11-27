@@ -2,6 +2,13 @@
 
 Newest first. One line per change that alters how we work. Plugin versions follow commits (no `version` field), so this file is the human record.
 
+## 2026-11-27 (design partner)
+- `tahi-design`: three new skills, with traffic lights (🔴 red urgent, 🟡 yellow look when you can, 🟢 green good) in every report.
+  - `design-partner`: asks by showing 2 or 3 options with tap-to-pick answers, Explore (range, no critique) and Tighten (pushback as questions tied to a standard) modes, a taste file kept outside any repo, Figma comment summaries with draft replies for a yes, automated checks before a QA round.
+  - `flows-and-states`: a state inventory for every screen and component, a dead-end walk per flow with missing screens as questions, and the 5-size check (1920, 1440, 991, 767, 390, plus the widths in between).
+  - `brand-system`: how to make a brand, from strategy to governance, with a full checklist and a status on every item, shared site and product tokens and how the two surfaces differ.
+- New evals: partner-asks-with-options, explore-mode-no-critique, tighten-asks-with-lights, flows-find-missing-states, brand-system-full-checklist.
+
 ## 2026-11-27 (design system and lessons that travel)
 - `tahi-webflow-core`: new `references/backups.md`: find a backup, preview it, get the old version onto a duplicate (never restore on live), copy sections, components, styles and CMS items across by Designer paste or MCP, delete the duplicate with Liam's yes. Untested so far: Route 2 (restore on a duplicate), Route 3 (restore on live, duplicate, restore back: Liam's yes every time) and MCP copying, until the throwaway-site test in the file is run; the Webflow facts are medium confidence. `design-qa`: new `scripts/figma-render.mjs` renders frames through the Figma REST images endpoint (`FIGMA_TOKEN`), batched and cached per file version; the MCP is for structure, `get_screenshot` or Chrome only as a named fallback. The fidelity gate and the `fidelity-checker` agent use it.
 - `design-qa`: what 1:1 means (layout, spacing, type, colour and components match; only client copy changes and the shift they cause may differ) and copy drift before each check. `tahi-webflow-core`: new Copy sync, Webflow copy changes go back to the Figma text node through the Figma MCP (text only) or are listed for the designer; `PROJECT.md` `figma copy sync: auto | list`. Craft bar references are examples, not a closed list. New eval `copy-change-synced-to-figma`.

@@ -4,4 +4,6 @@ Cases built from the HQ FAILURES.md types for design: `WEAK-DESIGN` ("1:1" claim
 
     claude plugin eval plugins/tahi-design --scaffold
 
-Run them after changing `design-qa`, `design-consistency` or `references/ai-tells.md`, and before merging to `main`. Fictional data only: this repo is public.
+Five more cases test the designer-facing skills on a fictional studio (Kōwhai Studio): `partner-asks-with-options`, `explore-mode-no-critique` and `tighten-asks-with-lights` (`design-partner`), `flows-find-missing-states` (`flows-and-states`) and `brand-system-full-checklist` (`brand-system`). They mostly prove the shape the brief asks for (options to pick, the two modes, traffic lights, statuses), not insight a model without the skills would miss.
+
+Run them after changing `design-qa`, `design-consistency`, `references/ai-tells.md` or the designer skills, and before merging to `main`. Fictional data only: this repo is public.

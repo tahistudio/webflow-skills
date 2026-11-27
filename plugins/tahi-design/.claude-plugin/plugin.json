@@ -1,6 +1,6 @@
 {
   "name": "tahi-design",
-  "description": "How Tahi Studio keeps a site's design consistent, distinctive and well-moved on any stack: design tokens and section rhythm, a drift audit, AI-tell and industry playbooks, the motion system scaled by the project's motion level, and design QA against Figma with a ranked fix list.",
+  "description": "How Tahi Studio keeps a site's design consistent, distinctive and well-moved on any stack: design tokens and section rhythm, a drift audit, AI-tell and industry playbooks, the motion system scaled by the project's motion level, design QA against Figma with a ranked fix list, a design partner that draws ideas out with options (Explore and Tighten modes, a taste file), states and dead-end flows at 5 sizes, and a brand system checklist from strategy to governance.",
   "author": {
     "name": "Tahi Studio",
     "email": "business@tahi.studio"

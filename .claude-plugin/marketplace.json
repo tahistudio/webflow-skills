@@ -19,7 +19,7 @@
     {
       "name": "tahi-design",
       "source": "./plugins/tahi-design",
-      "description": "Design consistency across a site, AI tells to avoid, industry and audience starting points, the site animator motion system, and design QA scaled by craft level."
+      "description": "Design consistency across a site, AI tells to avoid, industry and audience starting points, the site animator motion system, design QA scaled by craft level, a design partner, states and flows, and brand systems."
     },
     {
       "name": "tahi-webflow",
