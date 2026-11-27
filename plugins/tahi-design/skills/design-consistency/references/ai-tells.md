@@ -45,7 +45,7 @@ Untagged items apply at every craft level. Deeper checks carry `[C2]` or `[C3]`.
 | Tell | Instead |
 |---|---|
 | Big-number hero: a huge stat or figure with a row of small stats under it, used because it looks confident | Lead with the claim the audience cares about. A number goes in the hero only when it is the client's real, sourced headline fact. |
-| Badge, pill or border added to a hero that the design or brand did not have, including a row of small pill chips listing selling points under the hero text | Leave it out. Additions need a reason the client would recognise. Put selling points in the copy or a plain list. |
+| Badge, pill or border added to a hero that the design or brand did not have | Leave it out. Additions need a reason the client would recognise. Pills are fine when the brand uses them and they carry real, scannable facts; a stack of vague selling-point chips is the tell. |
 | Centred hero: small pill badge, headline, subhead, two buttons (filled and ghost), screenshot below | A hero composed for this client: left-anchored, media-led, type-led or split. One primary action; the secondary as a text link if needed. |
 | Three-card feature grid with an icon in a rounded square on each card | Fewer, larger points with real images or product detail; a split layout; a list; a single strong statement. If there really are three equal things, give them a composition that is not three boxes. |
 | Bento grid of rounded tiles as the default feature section | Use a bento only when the content is genuinely tiles of different weight, and make the sizes mean something. |
