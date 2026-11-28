@@ -61,6 +61,9 @@ Untagged items apply at every craft level. Deeper checks carry `[C2]` or `[C3]`.
 | [C2] Index numbering on everything (01 / 02 / 03) when the order means nothing | Numbers only where order matters, in a real ordered list. |
 | [C2] Floating pill-shaped navigation with blur | A plain bar: logo, a few links, one action. |
 | [C2] Footer link farm of four columns of links nobody uses | A footer that closes the page: contact, the few useful links, legal, the name. |
+| Repeated metric boxes: a row of identical stat tiles where one composed sentence or chart would say it better | Show the relationship (a before and after, a chart, one number in a sentence). Tiles only for a real dashboard of peer values. |
+| Cards inside cards, or borders and boxes added to fix weak hierarchy | Fix hierarchy with type, space and tone first. One level of container. |
+| Over-correcting the tells into a sterile template: black, white, thin rules and large empty margins on every brief | Restraint is a choice for some briefs, not the cure for all. The look still comes from the subject and the brand. |
 | [C3] The first screen is distinctive, then every section below is a stock block | Carry the idea through pricing, FAQ and footer. |
 
 ## 3. Typography

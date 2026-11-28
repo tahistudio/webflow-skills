@@ -48,7 +48,7 @@ Ask which one when it isn't clear: "Exploring or tightening?" as two taps. Never
 - Every point is a **question**, tied to a named reason: a pattern ("most dashboards put filters above the table; is there a reason these are on the right?"), a standard (WCAG 2.2 contrast, 44px touch targets, one H1), or the system (`design-consistency` tokens, `ai-tells.md`, the component inventory).
 - Each point gets a light and the evidence: the value measured, the frame and node id.
 - Offer 2 or 3 fixes as taps where it helps, never a silent rewrite.
-- Use the other skills for the checks: `flows-and-states` (states, dead ends, 5 sizes), `design-consistency` (drift, tokens, tells), `tahi:tahi-figma` (file standard, status), `design-qa` (against the build).
+- Use the other skills for the checks: `flows-and-states` (states, dead ends, 5 sizes), `design-consistency` (drift, tokens, tells), `ui-craft` (`references/craft-rules.md`, rules with numbers), `ux-critique` (the UX card and heuristics), `tahi:tahi-figma` (file standard, status), `design-qa` (against the build), `design-critique` (the scored rubric).
 - Opus is worth it here, for the critique only (`product-designer` or `ui-ux-auditor` as a subagent). Everything else runs on Sonnet, with Haiku for mechanical passes.
 
 ## Taste file

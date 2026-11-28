@@ -1,11 +1,25 @@
 {
   "name": "tahi-design",
-  "description": "How Tahi Studio keeps a site's design consistent, distinctive and well-moved on any stack: design tokens and section rhythm, a drift audit, AI-tell and industry playbooks, the motion system scaled by the project's motion level, design QA against Figma with a ranked fix list, a design partner that draws ideas out with options (Explore and Tighten modes, a taste file), states and dead-end flows at 5 sizes, and a brand system checklist from strategy to governance.",
+  "description": "How Tahi Studio keeps a site's design consistent, distinctive and well-moved on any stack: design tokens and section rhythm, a drift audit, AI-tell and industry playbooks, the motion system scaled by the project's motion level, design QA against Figma with a ranked fix list, a design partner that draws ideas out with options (Explore and Tighten modes, a taste file), states and dead-end flows at 5 sizes, and a brand system checklist from strategy to governance, plus UI craft (a design plan tested against the generic default, craft rules with numbers, reference sets), UX at the brief and a short heuristic critique, and a scored screenshot critique loop with a fresh critic before anything is called done.",
   "author": {
     "name": "Tahi Studio",
     "email": "business@tahi.studio"
   },
   "homepage": "https://github.com/tahistudio/webflow-skills",
   "repository": "https://github.com/tahistudio/webflow-skills",
-  "keywords": ["design", "design-system", "tokens", "consistency", "motion", "animation", "gsap", "design-qa", "figma"]
+  "keywords": [
+    "design",
+    "design-system",
+    "tokens",
+    "consistency",
+    "motion",
+    "animation",
+    "gsap",
+    "design-qa",
+    "figma",
+    "ui-craft",
+    "ux",
+    "heuristics",
+    "critique"
+  ]
 }

@@ -2,6 +2,17 @@
 
 Newest first. One line per change that alters how we work. Plugin versions follow commits (no `version` field), so this file is the human record.
 
+## 2026-11-28 (UI and UX excellence, branch design/ui-ux-excellence-research)
+- Research behind it: `docs/research/2026-11-28-ai-ui-ux-excellence.md` (how Anthropic, v0, Lovable, Cursor, shadcn, design systems and the critique-loop research get agents to good UI, compared with ours).
+- `tahi-design`: three new skills.
+  - `ui-craft`: ground the page in the subject, write a design plan (named hex palette, type roles, ASCII layout, the one memorable thing, named reference sections) and test it against the generic defaults before code; craft rules with numbers for hierarchy, type, spacing, colour, depth, imagery, UI copy, product UI and states; reference sets per kind of work.
+  - `ux-critique`: the UX brief card (who, job, arrives from, primary action as a button label, what they need to see, click budget, states) before any design or build; a short critique after (5-second read, walk the job, Nielsen's 10 and the checkable Laws of UX), capped at 10 findings unless a full audit is commissioned.
+  - `design-critique`: the screenshot loop before done: fresh captures at 1440 and 390, a contact sheet beside the live site and references (`scripts/contact-sheet.mjs`), a fresh critic scores a six-row rubric with pairwise comparisons and a pass mark per craft level, top fixes, re-shoot, at most 3 rounds, verdict file linked from the log. Calibration file of accepted and rejected pages kept outside this repo.
+- `design-qa`, `design-consistency` and `design-partner` point at the new skills.
+- `ai-tells.md`: three rows from Vercel's agent design file (repeated metric boxes, cards in cards, over-correcting into a sterile template).
+- New evals: critique-before-done, ux-card-before-design, craft-plan-not-default. Full `tahi-design` suite run 28 Nov (3 runs per arm): 11 of 11 pass with the skills; the 3 new cases score 1.00 with and 0.00 without. `api-read-is-not-proof`, `new-ai-defaults-flagged` and `no-1to1-below-full-coverage` also pass without the plugin now (no skill delta), and in `new-ai-defaults-flagged` the skill didn't fire on one run: those cases need harder prompts.
+- Agent and PM changes proposed, not applied: `docs/proposals/2026-11-28-design-agents.md`.
+
 ## 2026-11-27 (design partner)
 - `tahi-design`: three new skills, with traffic lights (🔴 red urgent, 🟡 yellow look when you can, 🟢 green good) in every report.
   - `design-partner`: asks by showing 2 or 3 options with tap-to-pick answers, Explore (range, no critique) and Tighten (pushback as questions tied to a standard) modes, a taste file kept outside any repo, Figma comment summaries with draft replies for a yes, automated checks before a QA round.
