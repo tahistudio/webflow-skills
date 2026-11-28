@@ -23,7 +23,7 @@ Checklist items carry tags like `[R2]`, `[C3]`, `[if:forms]`, so a brochure site
 |---|---|---|
 | **tahi-core** (start here) | tahi-project, dev-qa, launch, stack-picker, retro | Project profile and levels, lifecycle gates, stop rules, log and decisions, session-start hook, dev QA with a quick-checks script, production launch, stack choice, retros |
 | **tahi-client** | client-kickoff, client-delivery, client-handover | Kickoff and intake, updates, feedback rounds, scope changes, sign-off, handover, training, retainers |
-| **tahi-design** | design-consistency, site-animator, design-qa, design-partner, flows-and-states, brand-system | Tokens and rhythm, AI tells, industry and audience starting points, the motion system, design QA, a design partner that asks by showing options (Explore and Tighten, a taste file), states and dead-end flows at 5 sizes, and building a brand end to end |
+| **tahi-design** | design-consistency, site-animator, design-qa, design-partner, flows-and-states, brand-system, ui-craft, ux-critique, design-critique | Tokens and rhythm, AI tells, industry and audience starting points, the motion system, design QA, a design partner that asks by showing options (Explore and Tighten, a taste file), states and dead-end flows at 5 sizes, building a brand end to end, a design plan and craft rules with numbers, UX at the brief plus a heuristic critique, and a scored screenshot critique loop before done |
 | **tahi-webflow** | tahi-webflow-core, lumos-webflow, client-first-webflow, webflow-client-site, webflow-template, webflow-ix2-to-gsap | Everything Webflow |
 | **tahi-code** | astro, nextjs, sanity, cloudflare, aws | Code stacks and their production checklists |
 

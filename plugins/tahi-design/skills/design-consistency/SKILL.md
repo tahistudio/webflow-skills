@@ -105,6 +105,7 @@ Consistent is not the same as good. A site can be perfectly on-system and still 
 - [C1] Hard rule, every craft level: never give a card, callout, quote or note a border or accent bar on one side only. Use a full border, a tone-step surface or no box. Liam has banned it outright as an AI tell.
 - [C2] Before a design is shown to the client, run the tells list over it. Fix what applies.
 - [C3] Fresh-eyes review: look at full-page screenshots at desktop and phone with the tells list beside you, as if it were a competitor's site. Name the one thing on each page that belongs only to this client. If you cannot, the page needs an idea, not more polish.
+- [C2] The scored version of this review, with a fresh critic, a contact sheet beside the references and a pass mark, is `tahi-design:design-critique`. How to make the page good in the first place (the design plan, craft rules with numbers, reference sets) is `tahi-design:ui-craft`.
 
 For a new site, start from the industry block in [references/industries.md](references/industries.md): what the audience expects to see, the clichés of the sector and where there is room to stand out. It is a nudge, not a rule; the brief and the brand win every time.
 

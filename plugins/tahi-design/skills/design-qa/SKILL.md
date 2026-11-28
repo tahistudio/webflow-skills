@@ -100,7 +100,7 @@ Never share a round or message a client from here without being asked.
 - **Reach the craft level's bar, then stop.** Craft 1: designed widths and basic states, no blockers or majors. Craft 2: adds awkward widths, every state, drift audit and the tells pass, no blockers or majors, minors listed. Craft 3: adds typographic finish, the fresh-eyes review and frame-by-frame motion; polish items worked through until the agreed time runs out.
 - Anything outside the scope you were asked to QA, or that would take more than a few minutes and nobody asked for, goes in `docs/parking.md` with one line on why it matters.
 - A finding that is really a design change (the design does not work at 1024, not the build) is raised with the designer, not quietly redesigned in the build.
-- Report done only with evidence: the frame count, side-by-side screenshots per section and width, the drift audit output, the round report or fix list.
+- Report done only with evidence: the frame count, side-by-side screenshots per section and width, the drift audit output, the round report or fix list, and the `tahi-design:design-critique` verdict file (a PASS on quality, which a 1:1 match doesn't prove).
 
 ## Reporting
 

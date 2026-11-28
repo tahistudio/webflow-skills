@@ -1,0 +1,5 @@
+schema_version: "1.1"
+name: craft-plan-not-default
+tags: [weak-design, ai-tells, craft]
+context:
+  scaffold_script: scaffold.sh
