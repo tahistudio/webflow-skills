@@ -50,6 +50,9 @@ Run at the depth the tags say. Record evidence (a screen recording, the `TahiMot
 - [ ] [M2] Counters land on exactly the number in the HTML.
 - [ ] [M3] Page transitions: back and forward buttons work, focus lands on the new page's main content, no transition longer than `--motion-dur-4`.
 - [ ] [M3] Smooth scroll (if used): keyboard scrolling, Page Down, anchor links, find-in-page and sticky elements all behave.
+- [ ] Robustness: run `TahiMotion.init()` (or the move's init) a second time: no duplicated clones, listeners or triggers. Spam hover and click on menus, tabs and sliders: nothing stacks or sticks. Resize across each breakpoint and back: effects rebuild cleanly; a height-only resize (mobile address bar) rebuilds nothing.
+- [ ] Webflow Designer: hidden states, loaders and panels are visible and editable in the Designer (`.wf-design-mode` overrides).
+- [ ] [M3] After several page transitions: the console is clean, `ScrollTrigger.getAll()` holds only the current page's triggers, scroll starts at the top, nav theme and `aria-current` match the page.
 - [ ] [C3] Signature moment reviewed frame by frame (record the screen, step through): no jumps, no clipped descenders, no overlaps mid-animation, no layout shift at the end.
 
 ## 4. Performance checks

@@ -37,11 +37,11 @@ About four durations, three easings, two travel distances and a stagger step, de
 | `--motion-travel-sm` / `-md` | 0.5rem / 1.5rem | small and level 1 / sections at level 2 and 3 |
 | `--motion-stagger` | 70ms | the step between items; delays are multiples of it |
 
-No animation on the site uses a value that is not a token. CSS, the Webflow and GSAP equivalents, Motion for React and Figma variables: [references/motion-tokens.md](references/motion-tokens.md).
+No animation on the site uses a value that is not a token. Two optional additions: a level 3 **signature ease** (one held-start, hard-landing curve the brand owns, used for macro moves and the named signature hover at level 3 only; see `references/motion-tokens.md`) and **text stagger steps** (line, word, letter), because one 70ms step is wrong for letters. CSS, the Webflow and GSAP equivalents, Motion for React and Figma variables: [references/motion-tokens.md](references/motion-tokens.md).
 
 ## 3. Micro and macro
 
-- **Micro motion is feedback.** Hover, press, focus, toggles, form validation, menus. It answers something the visitor did. Always present at every level, fast (under 200ms, `--motion-dur-1` or `-2`), small, consistent across every component of the same kind. It lives in the component's CSS.
+- **Micro motion is feedback.** Hover, press, focus, toggles, form validation, menus. It answers something the visitor did. Always present at every level, fast (under 200ms, `--motion-dur-1` or `-2`; the only exception is a named level 3 signature hover, see `references/motion-tokens.md`), small, consistent across every component of the same kind. It lives in the component's CSS.
 - **Macro motion is orientation and brand.** Page transitions, hero sequences, scroll storytelling, section reveals. It happens to the visitor, so it is rationed: **one signature moment per page** at level 2 and 3, and everything else quieter than it.
 
 ## 4. The purpose test and the budget
@@ -82,6 +82,24 @@ The library, each move's level, spec and recipe: [references/library.md](referen
 
 The shared script: [scripts/tahi-motion.js](scripts/tahi-motion.js). Vanilla JS on the Web Animations API, one file, no dependencies. It reads the level and tokens, applies reduced motion and the toggle, skips any move above the level, keeps content visible without JavaScript, and uses GSAP ScrollTrigger and SplitText when they are on the page. `TahiMotion.report()` lists what is animating per section for QA. For code builds; Webflow builds use native interactions (section 9).
 
+## 5a. Engineering every move (bug-free by construction)
+
+Premium motion is mostly engineering, not exotic effects. Every move in the library, every signature moment and every third-party resource we adopt meets these rules. On Webflow builds these rules apply to custom code, which needs agreeing in `PROJECT.md`; native Interactions follow the same intent (attribute hooks, Designer-visible states, reduced-motion settings). Details and examples: [references/library.md](references/library.md) section 0.
+
+- **Attribute API with defaults.** One required attribute; every option has a default and is set only when it differs. Behaviour hooks on `data-*`, never on classes, so designers can rename and restyle freely. Pair related elements by name (`data-x-toggle="pricing"` with `data-x-panel="pricing"`), not by index.
+- **Trigger and target are separate elements.** The element that listens or is measured stays still; a child moves. Stops hover flicker and mis-measured scroll triggers.
+- **JS writes state, CSS draws it.** The script sets one status attribute (`data-state="open"`, `data-dir="enter-left"`); CSS styles from it, including `:has()` for show and hide. A script error leaves a sane default.
+- **Init is idempotent and scoped.** `init(root)` works on a container, marks what it set up, and skips it if called again (no duplicate clones or listeners). It returns a `destroy` that reverts everything: a stored `gsap.context()` or `gsap.matchMedia()` handle, observers disconnected, window listeners removed.
+- **Kill before you start.** Every new animation on an element kills or overwrites the last (`overwrite: 'auto'`, `killTweensOf`), and an "animating" lock or "already active" check stops rapid clicks queueing timelines. Timers (hover intent, autoplay) are cleared on every enter and leave.
+- **Leave nothing behind.** `clearProps` on the properties you animated (`'opacity,visibility,transform'`, not `'all'`) when a reveal or hover-return finishes; split text reverts when its animation ends unless it must stay split; cloned nodes are removed when done.
+- **Measure once, then write.** Read layout up front (or measure hidden content invisibly, then restore), never inside a loop of writes. Rebuild on resize only when the width changed (debounced 150 to 250ms), so the mobile address bar does not rebuild everything.
+- **Scroll maths is clamped and scrub is linear.** Wrap ScrollTrigger start and end in `clamp()` so elements in the first viewport or near the page end never start mid-animation. Anything scrubbed to scroll uses linear easing; eased moves are timed tweens that scroll position triggers.
+- **Pointer effects are gated and cheap.** `(hover: hover) and (pointer: fine)` checked in JS as well as CSS; follow the pointer with `gsap.quickTo` or one rAF-throttled update, never a new tween per `mousemove`; clamp derived values (velocity, rotation, offset).
+- **Hidden means hidden.** Anything waiting or inactive uses `visibility: hidden` and `pointer-events: none` (GSAP `autoAlpha`), not opacity alone, so it leaves the tab order and cannot eat clicks.
+- **Pre-hide only through `motion-pending`.** If CSS hides content before an entrance, scope it to the `motion-pending` class set in `<head>` with its timeout (see `references/motion-tokens.md` section 3), so no-JS visitors and a failed script still show everything. Never hide in a bare CSS rule.
+- **The Webflow Designer stays usable.** `.wf-design-mode` (and `.w-editor`) overrides show hidden states, loaders and panels while building; the published site is unaffected.
+- **Fail loudly in development.** Warn in the console when setup is wrong (mismatched counts, missing target), and keep a `debug` flag that is false in production.
+
 ## 6. Choreography
 
 - **Hierarchy.** Big things first, then supporting things: heading, then body, then action, then media details. The most important element is never the last to arrive.
@@ -90,6 +108,10 @@ The shared script: [scripts/tahi-motion.js](scripts/tahi-motion.js). Vanilla JS 
 - **Readable first.** The first screen is legible in the first second. Never hold the headline back for a preloader or a long sequence.
 - **Once.** Reveals play once per page view; they do not replay on scroll back.
 - **Nothing moves without a reason** (section 4), and nothing moves the same way everywhere just because it can.
+- **Depth comes from ratios between layers**, not from more motion: the outgoing page drifts a quarter as far as the incoming one travels, a covered card sinks while the next rises, an inner label lags its button. Two layers at two speeds read as weight.
+- **Split the ease by property.** Opacity on a soft curve, travel on a strong ease-out, same duration: fast departure, long settle.
+- **Direction follows the visitor.** Hover fills enter from the edge the pointer came in and leave the way it left; panel content slides in the direction of travel through the menu. Snap to the start position before animating so nothing sweeps in from the wrong side.
+- **Hover intent on menus.** About 120ms before a dropdown opens and 150ms before it closes, cancelled while the pointer crosses the gap; switching between open items is instant.
 
 ## 7. Alive without noise
 
@@ -115,8 +137,9 @@ The shared script: [scripts/tahi-motion.js](scripts/tahi-motion.js). Vanilla JS 
 3. **CSS scroll-driven animations** (`animation-timeline: view()`) for simple scroll-linked motion, with a static fallback.
 4. **The shared script** for the data-attribute library.
 5. **GSAP + ScrollTrigger** for timelines, pinned sequences and anything CSS cannot sequence. GSAP and all its plugins (ScrollTrigger, SplitText, CustomEase and the rest) are free for commercial use under the GSAP Standard License since 30 April 2025, after Webflow acquired GreenSock. The one restriction relevant to agencies: no use inside a no-code visual animation builder that competes with Webflow. Client sites are fine. Use `gsap.matchMedia()` for reduced motion and breakpoints.
-6. **Lenis** for smooth scroll, level 3 only, only when the choreography needs it, never hijacking keyboard, anchor or find-in-page behaviour; off under reduced motion.
-7. **Motion** (motion.dev, formerly Framer Motion; `npm install motion`, import from `motion/react`) for React and Next.js component motion. Wrap the app in `<MotionConfig reducedMotion="user">`.
+6. **Lenis** for smooth scroll, level 3 only, only when the choreography needs it, never hijacking keyboard, anchor or find-in-page behaviour; off under reduced motion. With GSAP, run one clock: Lenis `raf` on `gsap.ticker`, `ScrollTrigger.update` on Lenis scroll, `gsap.ticker.lagSmoothing(0)`. Nested scrollers (modals, menus) get `data-lenis-prevent`; `lenis.stop()` while a modal or page transition runs.
+7. **Barba** for choreographed page transitions on Webflow, level 3 only, where View Transitions cannot do the choreography, and only when custom code is agreed in `PROJECT.md` (Webflow builds default to native Interactions). Use the lifecycle in [references/library.md](references/library.md) section 9: once-only global init, per-page init from a registry gated by what the incoming page contains, kill page ScrollTriggers after leave, rebuild after enter, then Lenis resize and one `ScrollTrigger.refresh()` last.
+8. **Motion** (motion.dev, formerly Framer Motion; `npm install motion`, import from `motion/react`) for React and Next.js component motion. Wrap the app in `<MotionConfig reducedMotion="user">`.
 
 **Webflow builds** use native Interactions with GSAP for everything. The rules (transform and opacity, explicit start values, reduced-motion settings, verify in Preview, no custom GSAP unless asked) are in `tahi-webflow:tahi-webflow-core`; migrating Classic interactions is `tahi-webflow:webflow-ix2-to-gsap`. This skill supplies the level, tokens, library and budget those interactions follow.
 
@@ -134,9 +157,16 @@ Full procedure and performance checks: [references/handoff-and-qa.md](references
 - [ ] Reduced motion drops a level; nothing travels; all content visible.
 - [ ] JavaScript off: everything visible.
 - [ ] Only transform and opacity animate; no layout shift when animations end.
+- [ ] Robustness: init called twice changes nothing; resize across a breakpoint rebuilds cleanly; rapid hover and click cannot stack animations; [M3] after a page transition no listeners or triggers from the old page remain.
 - [ ] [M2] Checked on a mid-range phone or with 4x CPU slowdown.
 - [ ] [M3] Page transitions keep back and forward, focus and scroll position working.
 - [ ] [C3] Signature moment reviewed frame by frame.
+
+## Third-party resource libraries
+
+Licensed third-party animation resources may be used in client builds under their licence terms. None is adopted as delivered: bring it up to section 5a and the QA list (reduced motion, teardown, double-init guard, touch gating, accessibility), snap its durations and eases to the tokens or record the exception, and log it in the project's DECISIONS. Never paste licensed code into this repo or any public file. Which resources are worth using and what each needs: the private vendor research in HQ.
+
+Our own recipe library comes first: clean-room recipes and implementations of the premium moves (attribute-driven, `destroy()`, reduced motion, resize and back-nav safe), one demo page each, in the private repo `tahistudio/tahi-code-components` under `motion/` (local clone `~/Projects/tooling/tahi-code-components/motion/`, start at `motion/README.md`). Check it before building a common effect from scratch or adopting a third-party one.
 
 ## Stop rules
 

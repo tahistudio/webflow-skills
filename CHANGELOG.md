@@ -2,6 +2,12 @@
 
 Newest first. One line per change that alters how we work. Plugin versions follow commits (no `version` field), so this file is the human record.
 
+## 2026-12-02 (motion engineering)
+- Research behind it: a private study of a paid third-party animation library (31 resources in depth), kept in HQ, not in this repo.
+- `site-animator`: new section 5a "Engineering every move" (attribute API with defaults, trigger and target split, JS writes state and CSS draws it, idempotent `init(root)` with a reachable `destroy`, kill before start, `clearProps` on animated properties only, measure once, clamped scroll maths and linear scrub, gated pointer effects, `motion-pending` pre-hide only, Designer helpers, loud warnings). Choreography gains layer ratios, split ease by property, direction follows the visitor, hover intent on menus. Tools gain the Lenis and GSAP single clock and a Barba path for level 3 Webflow page transitions. New neutral "Third-party resource libraries" section, pointing at our private clean-room recipe library (`tahistudio/tahi-code-components`, `motion/`). QA gains a robustness line.
+- `references/library.md`: section 0 (how every move is built), nested and queued reveals, parallax options and footer reveal, marquee scroll coupling, odometer, split-text fixes, scrubbed highlight and scramble, magnetic feel, directional hover and cursor follower, Barba lifecycle, pinned steps, stacking cards without pin, Flip shared element, header on scroll. `motion-tokens.md`: optional text stagger steps and a level 3 signature ease; scrub means linear. `handoff-and-qa.md`: robustness checks.
+- `motion-developer` agent (outside this repo): builds to 5a, checks the recipe library first, names layer ratios and failure modes, proves robustness at handoff.
+
 ## 2026-11-28 (UI and UX excellence, branch design/ui-ux-excellence-research)
 - Research behind it: `docs/research/2026-11-28-ai-ui-ux-excellence.md` (how Anthropic, v0, Lovable, Cursor, shadcn, design systems and the critique-loop research get agents to good UI, compared with ours).
 - `tahi-design`: three new skills.

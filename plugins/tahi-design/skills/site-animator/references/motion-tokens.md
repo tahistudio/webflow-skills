@@ -26,11 +26,16 @@ Defined once per project, used by every animation on the site. Change the values
 | `--motion-travel-sm` | 0.5rem (8px) | Small elements, level 1 reveals, micro nudges |
 | `--motion-travel-md` | 1.5rem (24px) | Section and block reveals at level 2 and 3 |
 | `--motion-stagger` | 70ms | The step between items in a group; delays are whole or half multiples of it |
+| `--motion-stagger-line` | 80ms | Optional. Lines of split text. Text steps are an exception to the multiples-of-70ms rule |
+| `--motion-stagger-word` | 50ms | Optional. Words of split text |
+| `--motion-stagger-char` | 15ms | Optional. Letters (level 3 only) |
+| `--motion-ease-signature` | brand-specific, for example `cubic-bezier(0.625, 0.05, 0, 1)` | Optional, level 3 only. One held-start, hard-landing curve the brand owns, for macro moves and signature hovers. Exception to the micro rule: at level 3 a signature hover (one or two named elements, listed in the motion spec) may run to `--motion-dur-3`; all other hovers stay under 200ms. Registered once as a GSAP CustomEase of the same name. |
 
 Rules:
 
 - **Leaving is faster than arriving.** Exits use the next duration down, or about 70 percent of the entrance.
 - **Linear is not an easing token.** Use it only for constant travel: marquees, progress bars, scroll-scrubbed motion.
+- **Scrub means linear.** Anything tied to scroll position is linear; eased motion is timed.
 - **No bounce or elastic** on UI. A spring is allowed on the signature moment at level 3 if it is the brand.
 - **Durations stay within 150 to 800ms** apart from scrubbed and looping motion. That matches the range in `tahi-webflow:tahi-webflow-core`.
 
