@@ -1,6 +1,6 @@
 # Webflow MCP playbook
 
-Read this before building or editing through the Webflow MCP. It records what the tools can do, what silently goes wrong, and the exact order that avoids rework. Tool names below are the MCP 2.x names; if a name differs in your session, use the guide tool's list.
+Read this before building or editing through the Webflow MCP. It records what the tools can do, what silently goes wrong, and the exact order that avoids rework. Tool names below are the MCP 2.x names (checked against v2.3, 30 Nov 2026); if a name differs in your session, use the guide tool's list. Which tool does what, plan limits and what needs Liam's yes: [mcp-capabilities.md](mcp-capabilities.md).
 
 ## Session setup
 
@@ -51,7 +51,8 @@ Large responses are saved to a file by the harness. Parse them with a script; do
 - Props: `data_component_props_tool create_prop` supports textContent, string, richText, image, link, video, number, boolean, id, altText. Give every prop a group and a tooltip. Bind a prop to an element setting with `data_element_settings_tool set_settings` using a prop binding.
 - Variants: `data_component_variants_tool create_variant`, then `set_variant_styles` per breakpoint and pseudo. Base variant id is `base`.
 - Instances: `insert_component_instance` (by id) or `data_component_builder` (by name, with nested slot content). Set instance values with `set_component_instance_prop_values`.
-- Not exposed by the API: slot restrictions, Marketer visibility, style props, Collection List curated-item props. Name dev-only components with the ` (dev)` suffix so a person can hide them.
+- Not exposed by the API: slot restrictions, Marketer visibility, style props. Name dev-only components with the ` (dev)` suffix so a person can hide them.
+- v2.3 (30 Nov 2026) fixed Link props (pages, files, sections, collection pages), Collection List filter and sort, selected items, props bound to Custom Elements, and reading elements inside slots. Untested by us: run `data_element_settings_tool get_bindable_sources` on the element, try the native way first, fall back to the older workaround below only if it fails, and add what happened to this file.
 
 ## Variables
 
@@ -155,7 +156,7 @@ That object holds `events` (trigger type, target element or style ids, action li
 | `var(--css-name)` inside a property value (for example `grid-template-columns: repeat(auto-fit, minmax(min(var(--x), 100%), 1fr))`) | Webflow rewrites it to its own `@var_<id>` binding; it renders | Fine to use; an unknown variable name stays as literal text |
 | Native Navbar | Not in the element builder's types | Owner drops a Navbar from the Add panel; the MCP then styles it (`set_style` on NavbarWrapper, Container, Brand, Menu, Link, Button) and sets links through `data_element_settings_tool set_settings` key `link` with `{mode: "page", to: pageId}` (NavbarLink rejects `set_link`) |
 | Navbar link "Current" state colour | A `w--current` combo created by the MCP becomes `._w--current` and never matches | Owner styles the Current state in the Designer |
-| Page link in a component link prop (default or instance value) | Rejected; schema lists `page` but the server accepts only url, email, phone, popover, modal | URL path (`/folder/slug`) and tell the owner to switch it to a page link; plain Link elements take `set_link` with `linkType: "page"` |
+| Page link in a component link prop (default or instance value) | Rejected before v2.3 (server accepted only url, email, phone, popover, modal). v2.3 lists Link props to pages, files, sections and collection pages as fixed; untested by us | Try the page link first. If it is still rejected: URL path (`/folder/slug`) and tell the owner to switch it to a page link; plain Link elements take `set_link` with `linkType: "page"` |
 | `move_element` before or after a component instance | Rejected ("Cannot move an element before a component instance") | Anchor on a non-instance sibling, or insert the new instance with `prepend`/`append` on the parent and remove the old one |
 | Replace a component everywhere | No swap action | Build the new one, insert an instance next to every old instance (pages and inside other component definitions via `scope_component_id`), remove the old instances, confirm the old instance count is 0, then `unregister_component` |
 | Component display name `Group / Identifier` | The group field does not change the name | Set both: `set_component_metadata` with `name: "Global / Nav"` and `group: "Global"` |
@@ -173,8 +174,8 @@ That object holds `events` (trigger type, target element or style ids, action li
 - Publish to the `.webflow.io` staging domain freely when a rendered check needs it, and always before reporting done, with the link (`tahi-webflow-core`). Never publish to a custom domain without explicit confirmation (`tahi-core:launch`).
 
 ## Gotchas learned on a client build (Nov 2026)
-- **Dynamic CMS links.** A Link block inside a Collection List cannot get a working "Collection page" link through the API: the stored `collectionPage` mode publishes as a literal relative href (e.g. `news`). Fix: add a CMS field of type **Link** (e.g. "Page Link") holding `/news/<slug>` on every item, and bind the link setting to it with `data_element_settings_tool set_settings {key:"link", binding:{source_type:"cms", collection_id, field_id}}`. For a component instance (Button) use `data_component_props_tool set_component_instance_prop_values` with `type:"bindable"`. `href` is a reserved attribute name; a PlainText field cannot bind to a link. Keep Page Link in sync with the slug.
-- **Collection List filters and sort must be written BEFORE children are bound**; writing them to a list that already has bound children fails with a "[Conflict] component map" error. Delete and recreate the list if needed.
+- **Dynamic CMS links.** (Before v2.3. v2.3 fixed Link props to collection pages; try a collection-page link prop first and keep this as the fallback.) A Link block inside a Collection List could not get a working "Collection page" link through the API: the stored `collectionPage` mode publishes as a literal relative href (e.g. `news`). Fix: add a CMS field of type **Link** (e.g. "Page Link") holding `/news/<slug>` on every item, and bind the link setting to it with `data_element_settings_tool set_settings {key:"link", binding:{source_type:"cms", collection_id, field_id}}`. For a component instance (Button) use `data_component_props_tool set_component_instance_prop_values` with `type:"bindable"`. `href` is a reserved attribute name; a PlainText field cannot bind to a link. Keep Page Link in sync with the slug.
+- **Collection List filters and sort must be written BEFORE children are bound** (seen before v2.3; v2.3 fixed Collection List filter and sort props, so recheck on the first list you build); writing them to a list that already has bound children fails with a "[Conflict] component map" error. Delete and recreate the list if needed.
 - **set_attributes / set_settings on an element with an empty attribute list fail** with "[Conflict] component map": build the HTML with an initial attribute, add the real ones, then remove the placeholder.
 - **Radio group name.** The published `name` comes from the form input name, not the Designer groupName. `name` is a reserved attribute. Build radios with `data_whtml_builder` using `<input type="radio" name="category">`, then re-add custom attributes (the builder drops them).
 - **Boolean attributes.** An empty `open=""` is dropped on publish. Use `open="open"` (native details/summary accordions).

@@ -25,6 +25,7 @@ This list is the Webflow-specific layer. The project-wide checks (forms end to e
 - [ ] Forms: labels on every field, correct field types, custom success and error states, meaningful form and field names.
 - [ ] Console has no errors on load and after scrolling the full page.
 - [ ] Lighthouse: aim for 80 or above mobile and 90 or above desktop. Record the score and the top three causes if below.
+- [ ] Script audit (once per site, not per page): `performance_audits_tool audit_site_performance` with the site id. Fix or explain every render-blocking script, GTM container in custom code and duplicate library (a second jQuery or GSAP). It reads saved code only, so it is not a speed score: Lighthouse above still counts.
 - [ ] Visual pass at every breakpoint, top to bottom, including the navigation open state and any modals, tabs, sliders and accordions.
 
 ## Per site

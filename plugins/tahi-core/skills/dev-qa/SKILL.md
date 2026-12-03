@@ -27,6 +27,7 @@ If `CLAUDE_PLUGIN_ROOT` is not set in your shell, find the script under the inst
 - The `--risk` flag decides what is a FAIL and what is a WARN. A missing Content-Security-Policy fails at risk 3 and is only a warning below that.
 - Use `--staging` on staging and preview URLs: they must be noindexed, and canonical-host checks are skipped.
 - When the Tahi dashboard is connected, its own checks complement the script: `run_qa_site_checks`, `run_qa_pagespeed`, `crawl_qa_site`, `check_qa_round_links`, `check_qa_redirect_map` (migrations).
+- On a Webflow site, also run the Webflow MCP script audit: `performance_audits_tool audit_site_performance` (site id; optional `type` `syncScript`, `googleTagManager` or `duplicateLibrary`). It finds render-blocking scripts, GTM containers in custom code and duplicate libraries such as a second jQuery or GSAP, from saved site data. Treat a high finding as a FAIL to fix or explain. It does not measure speed or Core Web Vitals, so it never replaces Lighthouse or PageSpeed.
 - Paste the summary line and every FAIL into the log as evidence.
 
 A FAIL is fixed or explained in one line in the log. A WARN is read, then fixed or left. Do not chase a WARN that the risk level does not care about.

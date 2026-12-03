@@ -129,6 +129,7 @@ Premium motion is mostly engineering, not exotic effects. Every move in the libr
 - No layout thrash: read layout once, then write; never read `getBoundingClientRect` inside a loop of writes.
 - Lazy-initialise heavy effects (WebGL, Lottie, SplitText on long text) as their section approaches; pause them off-screen.
 - Test on a mid-range phone (or DevTools 4x CPU slowdown). If the signature janks there, simplify it.
+- One copy of each library. On Webflow, GSAP already ships with native interactions; run the MCP script audit (`performance_audits_tool`, type `duplicateLibrary`) after adding any motion script and remove the second copy it finds.
 
 ## 9. Tools, in order of preference
 

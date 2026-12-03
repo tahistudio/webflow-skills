@@ -51,7 +51,7 @@ Standard order and groups:
 
 On a section-level component, the first prop folder is the section's own settings (Theme, Padding Top, Padding Bottom, Height, ID, Container Classes); the following folders are one per nested component, in DOM order, each named after that component ("Typography Heading", "Button Main", "Button Main 2").
 
-Prop types available through the API: textContent, string, richText, image, altText, link, video, number, boolean, id. Variant and slot props are created by adding variants or Slot elements. Visibility, style and colour props do not exist as prop types; expose colour and spacing through nested switcher components.
+Prop types available through the API: textContent, string, richText, image, altText, link, video, number, boolean, id. Since MCP v2.3 (30 Nov 2026) Link props can point at pages, files, sections and collection pages, and Collection List filter and sort, selected items and Custom Element bindings work as props (untested by us: try it, fall back per the core playbook). Variant and slot props are created by adding variants or Slot elements. Visibility, style and colour props do not exist as prop types; expose colour and spacing through nested switcher components.
 
 ## Sub-components as the client-facing control surface
 
@@ -91,7 +91,7 @@ The variant name becomes a data attribute on the element, so custom code can tar
 - Nested slot wrappers get `u-display-contents` so they are invisible to layout.
 - Slots cannot live inside Lists, Collection Lists or Links.
 - Deleting a slot deletes its contents in every instance.
-- Slot restrictions (allowed components per slot) and Marketer visibility are set by a person in the Designer; the API cannot. The ` (dev)` suffix marks what needs hiding.
+- Slot restrictions (allowed components per slot) and Marketer visibility are set by a person in the Designer; the API cannot. Reading what sits inside a slot works through the MCP since v2.3, so audit slot contents with the element tools rather than asking. The ` (dev)` suffix marks what needs hiding.
 
 ## Conditional visibility
 

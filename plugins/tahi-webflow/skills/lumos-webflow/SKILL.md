@@ -94,7 +94,7 @@ Page-only code in page settings. One-per-page component code inside that compone
 
 ## Building through the MCP
 
-Follow the core playbook. Lumos specifics: Section, Layout, Grid and Block are components, so a page is assembled with the component builder and slot insertion, not raw elements. Set instance props (Theme, Padding Top, Padding Bottom, column counts) rather than classes. Create any new `u-` utility as a style before referencing it in a Classes prop. Interactions target component scope with `[componentId, elementId]`.
+Follow the core playbook. Lumos specifics: Section, Layout, Grid and Block are components, so a page is assembled with the component builder and slot insertion, not raw elements. Set instance props (Theme, Padding Top, Padding Bottom, column counts) rather than classes. Create any new `u-` utility as a style before referencing it in a Classes prop. Interactions target component scope with `[componentId, elementId]`. When the Lumos components come from a shared library, install or update it with `data_libraries_tool` only after Liam's yes, and import library components into the site before placing them (core `references/mcp-capabilities.md`).
 
 ## Anti-patterns
 

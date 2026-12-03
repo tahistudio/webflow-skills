@@ -1,6 +1,6 @@
 ---
 name: tahi-webflow-core
-description: "Shared rules and workflow for building, editing and QA-ing any Webflow site to a professional agency standard. Load this whenever the user works on a Webflow project in any way: building sections or pages from Figma, editing classes, components, props, slots or variants, setting up variables or a style guide, using the Webflow MCP or CLI, migrating interactions to GSAP, or reviewing a site for quality. Also load it before any Lumos, Client-First, client-site or Webflow-template task; those specialist skills build on this one. Trigger even if the user only says 'Webflow', 'MCP', 'Designer', 'style guide', 'component', 'breakpoint' or 'QA' without naming a framework, and whenever Webflow work is being reported, logged or called done ('it's done', 'write the log note', 'tell the client it's finished', 'mark it done'), since done needs a staging publish and link. Also load it for backups: 'restore a backup', 'roll back', 'get the old version back', 'copy from a backup', 'what did this look like last week'."
+description: "Shared rules and workflow for building, editing and QA-ing any Webflow site to a professional agency standard. Load this whenever the user works on a Webflow project in any way: building sections or pages from Figma, editing classes, components, props, slots or variants, setting up variables or a style guide, using the Webflow MCP or CLI, migrating interactions to GSAP, or reviewing a site for quality. Also load it before any Lumos, Client-First, client-site or Webflow-template task; those specialist skills build on this one. Trigger even if the user only says 'Webflow', 'MCP', 'Designer', 'style guide', 'component', 'breakpoint' or 'QA' without naming a framework, and whenever Webflow work is being reported, logged or called done ('it's done', 'write the log note', 'tell the client it's finished', 'mark it done'), since done needs a staging publish and link. Also load it for what the Webflow MCP can reach since v2.3: 'shared library', 'install the library', 'performance audit', 'WAF', 'firewall', 'block a country', 'campaign', 'personalise', 'Analyze', 'Optimize'. Also load it for backups: 'restore a backup', 'roll back', 'get the old version back', 'copy from a backup', 'what did this look like last week'."
 ---
 
 # Webflow Core — how we build
@@ -158,11 +158,12 @@ When the design source is Figma, Figma stays the source, so copy that changes in
 
 ### Working through the Webflow MCP
 
-The MCP is the preferred build path. Its gotchas are collected in [references/mcp-playbook.md](references/mcp-playbook.md). The rules that matter most:
+The MCP is the preferred build path. Which tool does what (v2.3: shared libraries, performance audits, WAF, campaigns, Analyze and Optimize reads, component prop fixes), plan limits and what needs Liam's yes are in [references/mcp-capabilities.md](references/mcp-capabilities.md). Its gotchas are collected in [references/mcp-playbook.md](references/mcp-playbook.md). The rules that matter most:
 
 - Call the guide tool once per session before anything else, and audit the site (Phase 0) before writing.
 - Create styles before referencing them. Apply properties through the style tool bound to variables, never through the HTML builder's CSS parameter or an embed.
 - Build inside a component definition by scoping to the component; insert instances into slots with the component builder; bind props to element settings.
+- Library installs, updates, shares and pushes, WAF rule changes (live with no publish) and campaign publishes all need Liam's yes. Reading them doesn't.
 - Snapshots need the Designer open and in the foreground and show desktop only. Use Preview or the published page for other breakpoints.
 - Publishing to the `.webflow.io` staging subdomain is fine whenever it helps, and **required before anything is reported done**: publish, check it rendered there, and put the staging link in the report. Work that is not on staging with a link is not done. Publishing to a custom (production) domain needs an explicit instruction and the gate in `tahi-core:launch`.
 
