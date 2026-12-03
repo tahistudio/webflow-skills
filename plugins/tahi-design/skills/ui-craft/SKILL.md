@@ -18,17 +18,17 @@ Before any layout, write four lines:
 - **Primary action:** the one thing this page or screen should get them to do.
 - **Keep:** the brand devices and live-site character to carry forward (a redesign moves the old feel forward, never swaps it for a template).
 
-## 2. The design plan (before code)
+## 2. Plan, review against the brief, then build
 
-Short, written in the reply or `docs/design/plan-{page}.md`:
+Two passes: a compact token plan first, reviewed against the brief, and only then code. Short, written in the reply or `docs/design/plan-{page}.md`:
 
 1. **Palette:** 4 to 6 named hex values with roles (from the project tokens when they exist; new work only proposes). Accent spend is small: about 10% of the surface or less.
-2. **Type:** families and their roles, the scale steps this page uses, and one sentence on how type carries the personality (size contrast, weight, width, case).
+2. **Type:** families and their roles (one family or two clearly different ones), the scale steps this page uses, and one sentence on how type carries the personality (size contrast, weight, width, case). In a headline the type treatment is part of the design, not a neutral carrier.
 3. **Layout concept:** each section as one line plus a small ASCII wireframe; alignment (left, centred, asymmetric) stated. Write the composition list from `design-consistency` section 2. Sketch **two materially different structures** for the page first (different topology and density, not a palette swap) and say why you picked one.
-4. **The one memorable thing:** where the boldness goes. Everything around it stays quiet.
+4. **The one memorable thing:** spend boldness in one place. Everything around it stays quiet and disciplined, and decoration that doesn't serve the brief is cut.
 5. **References:** 2 or 3 named **sections** (URL plus what to take: "the way the pricing table groups plans", never "the vibe"). Starting sets per kind of work: [references/reference-set.md](references/reference-set.md).
 
-**Then test the plan against the default.** Ask: "Would I have produced this plan for any similar brief?" Run through the calibration defaults in `design-consistency` `references/ai-tells.md` (cream and terracotta, near-black with one acid accent, the SaaS card kit, the big-number hero, eyebrow labels everywhere). Any part that is a default rather than a choice for this subject gets revised, and the reply says what changed and why. Only then build.
+**Then review the plan against the brief.** Ask: "Would I have produced this plan for any similar brief?" (run a similar prompt in your head and see if you land in the same place). Check it against the five current clusters in `design-consistency` `references/ai-tells.md` (cream, serif and terracotta; black and one acid accent; broadsheet hairlines; the SaaS card kit; template chrome) and the big-number hero. Any part that is a default rather than a choice for this subject gets revised, and the reply says what changed and why. Where the brief or brand pins a choice, it stays, even if it's on that list. Only then build.
 
 With no Figma, `product-designer` writes this plan as 2 directions on one axis each and shows them as pictures (`tahi-design:design-partner`), and the pick goes into `PROJECT.md`.
 
@@ -38,11 +38,11 @@ The rules with numbers are in [references/craft-rules.md](references/craft-rules
 
 - **Hierarchy through weight and colour, not only size.** De-emphasise secondary text (muted colour, lighter weight) before you enlarge the primary. One primary action per view; secondary actions look secondary.
 - **Start with too much space, then remove.** Space between groups is clearly bigger than space inside them.
-- **Type does the work.** A clear scale, tighter tracking on display sizes, wider on small uppercase, measure 45 to 75 characters, line height down as size goes up.
+- **Type does the work.** A clear scale with steps well apart (the classic typographic scale, not nine near-equal sizes), intentional weights and widths, tighter tracking on display sizes, wider on small uppercase, measure 45 to 75 characters (never over 80; serif body can run a little longer with a little more line height than sans), line height down as size goes up.
 - **Greys are tinted** towards the brand hue; text on a coloured background is a tint of that colour, not grey.
 - **Depth means something.** Shadows only on things that float; resting surfaces separate by a tone step.
 - **Structure is information.** Eyebrows, numbers (01, 02, 03), dividers and labels only when the content really is a sequence or category.
-- **Spend motion once.** One orchestrated moment per page; feedback motion answers the user. Levels and tokens: `tahi-design:site-animator`.
+- **Spend motion once.** One orchestrated moment per page (a load sequence or one reveal), not fade-up on every section; feedback motion answers the user. Levels and tokens: `tahi-design:site-animator`.
 - **Real content.** Write the best-guess copy in the client's voice (and list it to confirm), with real lengths: long names, big numbers, empty lists.
 
 ## 4. Look at it
@@ -54,6 +54,10 @@ Screenshot it while building, not only at the end: at 1440 and 390, beside the r
 - Reach the craft level's bar. Craft 1: the plan's palette and type, the hierarchy and spacing rules, no tells. Craft 2 adds the full rules file. Craft 3 adds the optical details and a signature moment.
 - The brief or the client's brand wins over every rule here, including when they ask for something on the tells list. Say so once, then do it well.
 - Don't invent new tokens for one page. Propose them in the plan and log them through `design-consistency`.
+
+## Sources
+
+The two-pass plan, the generic test and "spend boldness in one place" are adapted in part from Anthropic's `frontend-design` skill (claude-plugins-official, Apache License 2.0, https://www.apache.org/licenses/LICENSE-2.0), reworded and merged with Tahi's rules. Fuller research: `docs/research/2026-11-28-ai-ui-ux-excellence.md`.
 
 ## Reporting
 

@@ -24,7 +24,7 @@ Could this page belong to any company in the sector, or only this one?
 |---|---|
 | 1 | Swap the logo and it's anyone's. Stock template structure, stock palette, no brand device in sight. |
 | 3 | Brand colours and logo are right, one device appears, but the layout and imagery are generic. |
-| 5 | Name the one thing on the page that belongs only to this client, and it carries the page: a brand device, their photography, their voice, a layout idea from their subject. Redesigns keep the old site's feel and move it forward. |
+| 5 | Name the one thing on the page that belongs only to this client, and it carries the page: a brand device, their photography, their voice, a layout idea from their subject. Boldness is spent there, in one place. Redesigns keep the old site's feel and move it forward. |
 
 Checks: list the `brand devices to keep` from `PROJECT.md` and tick where each shows; name the one memorable thing (if there isn't one, the page needs an idea, not polish).
 
@@ -59,8 +59,8 @@ Count the tells from `tahi-design:design-consistency` `references/ai-tells.md`.
 | Score | Looks like |
 |---|---|
 | 1 | A hard-ban tell (the one **Never** item in `ai-tells.md`: a border or accent bar on one side only of a card, callout, quote or note), or 4+ tells. |
-| 3 | 2 or 3 soft tells (for example eyebrow labels above every heading, three equal feature cards, an arrow on every link, a badge or pill added to a hero the brand doesn't use). |
-| 5 | None, or only ones the brief asked for and that do a job. |
+| 3 | 2 or 3 soft tells (for example eyebrow labels above every heading, three equal feature cards, an arrow on every link, a badge or pill added to a hero the brand doesn't use). A page that lands squarely in one of the five current clusters (`ai-tells.md`, Current clusters) scores 2 at best, unless the brief pinned that look. |
+| 5 | None, or only ones the brief or brand pinned and that do a job. |
 
 A hard-ban tell fails the whole critique, whatever the average.
 

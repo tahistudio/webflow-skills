@@ -2,6 +2,12 @@
 
 Newest first. One line per change that alters how we work. Plugin versions follow commits (no `version` field), so this file is the human record.
 
+## 2026-12-03 (frontend-design folded in)
+- Source: Anthropic's official `frontend-design` skill (claude-plugins-official, Apache 2.0), adapted and credited, not installed as its own skill.
+- `design-consistency` `ai-tells.md`: new "Current clusters" section (cream, serif and terracotta; black and one acid accent; broadsheet hairlines; SaaS card kit; template chrome) with hex anchors, and "the brief wins" where a brand pins a look. New rows: broadsheet by default, middle-dot meta and `WORD — fragment` labels, monospace data labels; the pure black row now covers stock near-black at C2. Review date moved on. SKILL.md points at the clusters first.
+- `ui-craft`: plan, review against the brief, then build (two passes); the review names the five clusters; spend boldness in one place; type scale and line length notes; sources line.
+- `design-critique` rubric: a page squarely in one cluster scores Tells 2 at best unless the brief pinned it. `site-animator`: one orchestrated moment beats scattered fade-ups.
+
 ## 2026-12-03 (Webflow MCP v2.3)
 - Research behind it: Webflow's MCP v2.3 changelog (30 Nov 2026), data tools reference and the 2 Dec announcement, read from the docs (no live `tools/list` this run). v2.3 is on the production endpoint every `*-webflow` server already uses.
 - `tahi-webflow-core`: new `references/mcp-capabilities.md`, the which-tool map: shared libraries (`data_libraries_tool`), script audits (`performance_audits_tool`, not a speed test), WAF (`data_enterprise_tool`, Enterprise, live with no publish), Campaigns and personalisation, Analyze and Optimize reads, App Cards, plan limits, what needs Liam's yes, and what is still impossible. `mcp-playbook.md`: link props to pages and collection pages, Collection List filter and sort, selected items and slot reads marked fixed in v2.3 but untested by us (try native first, old workaround as fallback). SKILL.md points at the map and adds the yes rule for library, WAF and campaign writes.

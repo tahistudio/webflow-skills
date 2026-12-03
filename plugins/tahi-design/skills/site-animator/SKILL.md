@@ -42,7 +42,7 @@ No animation on the site uses a value that is not a token. Two optional addition
 ## 3. Micro and macro
 
 - **Micro motion is feedback.** Hover, press, focus, toggles, form validation, menus. It answers something the visitor did. Always present at every level, fast (under 200ms, `--motion-dur-1` or `-2`; the only exception is a named level 3 signature hover, see `references/motion-tokens.md`), small, consistent across every component of the same kind. It lives in the component's CSS.
-- **Macro motion is orientation and brand.** Page transitions, hero sequences, scroll storytelling, section reveals. It happens to the visitor, so it is rationed: **one signature moment per page** at level 2 and 3, and everything else quieter than it.
+- **Macro motion is orientation and brand.** Page transitions, hero sequences, scroll storytelling, section reveals. It happens to the visitor, so it is rationed: **one signature moment per page** at level 2 and 3, and everything else quieter than it. One orchestrated moment (a load sequence or one reveal) lands better than scattered effects; fade-and-slide-up on every section and hover on every card read as generated.
 
 ## 4. The purpose test and the budget
 
