@@ -91,7 +91,7 @@ How much motion, which moves and which tokens come from the profile's motion lev
 - Sitemap, canonical and index settings; redirects for any changed URLs; favicon and webclip; 404 and password pages designed.
 - Forms wired to real destinations, notifications set, success and error states designed.
 - Tracking and consent in site head only.
-- Firewall (Enterprise, or Scale where Webflow offers it): if the client wants traffic blocked or allowed by country, IP, ASN or User-Agent, or Bot bypass changed, the MCP can do it with `data_enterprise_tool`. Read, `test_waf_rules`, show the preview and risks, then apply only with Liam's yes: it changes live traffic with no publish. Details in `tahi-webflow:tahi-webflow-core` references/mcp-capabilities.md.
+- Firewall (Enterprise, or Scale where Webflow offers it; needs the custom domain live on Webflow's Cloudflare infrastructure, so it is a post-go-live step): if the client wants traffic blocked or allowed by country, IP, ASN or User-Agent, or Bot bypass changed, the MCP can do it with `data_enterprise_tool`. Read, `test_waf_rules`, show the preview and risks, then apply only with Liam's yes: it changes live traffic with no publish. Details in `tahi-webflow:tahi-webflow-core` references/mcp-capabilities.md.
 
 ## Phase 5 — QA and handoff
 
@@ -105,7 +105,7 @@ Run the core checklist per page and per site. Add for client sites:
 - Client-facing components have descriptions; a short client guide is written (where to add sections, what each prop does, what not to touch).
 - On Client-First projects, the Client-First launch checklist (`client-first-webflow` › references/launch-checklist.md) run in full, with its project-settings and post-launch items handed to the user as a list. On other frameworks, use it as the go-live list anyway; it is framework-neutral apart from naming.
 - If the client has Webflow Campaigns, Optimize or Analyze, it is a service we can offer after launch: landing-page campaigns with page variations per audience (`data_campaigns_tool`), and results read back from Analyze and Optimize. Drafting is fine; publishing a campaign needs Liam's yes. Check the add-on is on the workspace first.
-- Shared design system across a client's sites: share the site's library and install it on sister sites with `data_libraries_tool`, changelog shown first, Liam's yes before install, share or push.
+- Shared design system across a client's sites: share the site's library and install it on sister sites in the same workspace with `data_libraries_tool`, changelog shown first, Liam's yes before install, share or push.
 - Publish to the `.webflow.io` staging domain whenever it helps to check the work, and always before reporting done, with the link. The user confirms embeds, animation and mobile there, and the custom-domain publish goes through `tahi-core:launch`.
 
 ## Reporting

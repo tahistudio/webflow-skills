@@ -157,7 +157,7 @@ Library sections are raw material. On import: rename every class to the grammar,
 
 - Confirm the site and page. Read the project first. Reuse classes, variables and components; check a class name is free before creating it.
 - Ask before: renaming or deleting any class, variable, component or page; editing a utility class, a variable value, `global-styles_default` or a template component; restructuring existing pages or sections; publishing.
-- Also ask before installing, updating or sharing a shared library (`data_libraries_tool`): it changes other sites. Reading what sits inside component slots works through the MCP since v2.3; use it in the audit.
+- Also ask before installing, updating or sharing a shared library (`data_libraries_tool`): it changes other sites. Reading what sits inside component slots is listed as fixed in MCP v2.3 (untested by us; the docs don't name the action); try it in the audit.
 - After changes, report classes created, variables created or linked, components created, and anything with a global effect. If a rule could not be followed (including an MCP limitation), say which and why.
 
 ## Workflow for a new Client-First build

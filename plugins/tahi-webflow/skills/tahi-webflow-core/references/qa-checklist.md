@@ -48,4 +48,4 @@ Say so explicitly and give the user the exact place to look:
 - Site settings: favicon and webclip, responsive images toggle, CSS minification, form notifications, integrations, font uploads.
 - Classic (IX2) interactions: run `Webflow.require('ix2').store.getState().ixData` in the browser console on the published page.
 - Rendered output on tablet and mobile: Preview, the breakpoint canvas, or a real device.
-- Anything inside embeds or custom code.
+- Anything inside embeds or custom code, except how scripts load: `performance_audits_tool` reads that (render-blocking, GTM, duplicate libraries).

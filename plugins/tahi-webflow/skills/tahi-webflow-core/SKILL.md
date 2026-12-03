@@ -163,7 +163,7 @@ The MCP is the preferred build path. Which tool does what (v2.3: shared librarie
 - Call the guide tool once per session before anything else, and audit the site (Phase 0) before writing.
 - Create styles before referencing them. Apply properties through the style tool bound to variables, never through the HTML builder's CSS parameter or an embed.
 - Build inside a component definition by scoping to the component; insert instances into slots with the component builder; bind props to element settings.
-- Library installs, updates, shares and pushes, WAF rule changes (live with no publish) and campaign publishes all need Liam's yes. Reading them doesn't.
+- Liam's yes before: any shared-library write except imports (install, update, uninstall, share, unshare, push, settings), any WAF update or delete including Bot bypass (live with no publish), and any campaign publish, unpublish or delete. Reads, WAF tests and imports don't need it.
 - Snapshots need the Designer open and in the foreground and show desktop only. Use Preview or the published page for other breakpoints.
 - Publishing to the `.webflow.io` staging subdomain is fine whenever it helps, and **required before anything is reported done**: publish, check it rendered there, and put the staging link in the report. Work that is not on staging with a link is not done. Publishing to a custom (production) domain needs an explicit instruction and the gate in `tahi-core:launch`.
 

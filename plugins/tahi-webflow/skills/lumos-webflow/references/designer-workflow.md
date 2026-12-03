@@ -91,7 +91,7 @@ The variant name becomes a data attribute on the element, so custom code can tar
 - Nested slot wrappers get `u-display-contents` so they are invisible to layout.
 - Slots cannot live inside Lists, Collection Lists or Links.
 - Deleting a slot deletes its contents in every instance.
-- Slot restrictions (allowed components per slot) and Marketer visibility are set by a person in the Designer; the API cannot. Reading what sits inside a slot works through the MCP since v2.3, so audit slot contents with the element tools rather than asking. The ` (dev)` suffix marks what needs hiding.
+- Slot restrictions (allowed components per slot) and Marketer visibility are set by a person in the Designer; the API cannot. Reading what sits inside a slot is listed as fixed in MCP v2.3 (untested by us; the docs don't name the action), so try the element tools on slot contents before asking. The ` (dev)` suffix marks what needs hiding.
 
 ## Conditional visibility
 
